@@ -1,0 +1,132 @@
+\subsection{3.1 The Social Cost of Greenhouse Gases (SC-GHG)}
+
+\subsubsection{3.1.1 What It Is}
+\begin{itemize}[leftmargin=2em]
+    \item \textbf{Plain-language definition:} The SC-GHG is the estimated dollar value of the economic damages caused by emitting one additional metric ton of a greenhouse gas into the atmosphere. Conversely, it is the monetary benefit of reducing emissions by one ton.
+    \item It covers the three primary greenhouse gases, each with its own specific value: Carbon Dioxide ($CO_2$), Methane ($CH_4$), and Nitrous Oxide ($N_2O$).
+    \item These values are calculated using complex Integrated Assessment Models (IAMs) that combine global climate science (e.g., sea-level rise, temperature changes) with economic damage functions (e.g., lost agricultural output, human health impacts).
+\end{itemize}
+
+\subsubsection{3.1.2 Recommended Values}
+\begin{itemize}[leftmargin=2em]
+    \item \textbf{Current standard:} Minnesota state agencies must use the \textbf{EPA 2023 SC-GHG estimates} calculated at a \textbf{2.0\% near-term discount rate}.
+    \item \textbf{Central value:} For emissions occurring in the year 2020, the central value is \textbf{\$190 per metric ton of $CO_2$} (in 2020 dollars).
+    \item \textbf{Values increase over time:} Because the climate system is under increasing stress, a ton of carbon emitted in 2040 causes more marginal damage than a ton emitted today. \textbf{Analysts must use the SC-GHG value that matches the year the emission or reduction occurs.}
+\end{itemize}
+
+\vspace{0.5em}
+\noindent\textbf{Table 3.1: Current EPA SC-GHG Values (2.0\% Discount Rate, 2020\$)} \\
+\textit{Note: Always pull the most current tables from the centralized data repository (Appendix A).}
+\vspace{0.5em}
+
+\renewcommand{\arraystretch}{1.3}
+\noindent\begin{tabularx}{\textwidth}{|l|>{\raggedleft\arraybackslash}X|>{\raggedleft\arraybackslash}X|>{\raggedleft\arraybackslash}X|}
+\toprule
+\rowcolor{tableheadergray}
+\textbf{Emissions Year} & \textbf{$CO_2$ (\$/metric ton)} & \textbf{$CH_4$ (\$/metric ton)} & \textbf{$N_2O$ (\$/metric ton)} \\
+\midrule
+\textbf{2020} & \$190 & \$1,600 & \$54,000 \\
+\rowcolor{rowgray} \textbf{2030} & \$230 & \$2,100 & \$65,000 \\
+\textbf{2040} & \$270 & \$2,700 & \$78,000 \\
+\rowcolor{rowgray} \textbf{2050} & \$320 & \$3,400 & \$93,000 \\
+\bottomrule
+\end{tabularx}
+\vspace{1em}
+
+\subsubsection{3.1.3 How to Apply It}
+\textbf{Basic Formula:} 
+\[ \text{Monetized Benefit} = (\text{Tons of GHG Reduced in Year } t) \times (\text{SC-GHG for Year } t) \]
+
+\textbf{Worked Example:} A proposed state grant program for fleet electrification prevents the emission of 10,000 metric tons of $CO_2$ specifically in the year 2030. 
+\begin{itemize}[leftmargin=2em]
+    \item Benefit = 10,000 tons $\times$ \$230 (the 2030 SC-$CO_2$ value) = \textbf{\$2,300,000}.
+\end{itemize}
+
+\textbf{Common Pitfalls to Avoid:}
+\begin{itemize}[leftmargin=2em]
+    \item \textit{Using outdated values:} Do not use the antiquated \$51/ton standard from previous federal guidance.
+    \item \textit{Forgetting to match the emission year:} If a project reduces emissions in 2040, you must multiply those specific reductions by the 2040 SC-GHG, not the 2020 value.
+    \item \textit{Ignoring non-$CO_2$ gases:} Methane ($CH_4$) leaks from natural gas infrastructure are incredibly damaging (\$1,600/ton in 2020). Omitting methane drastically underestimates policy benefits.
+\end{itemize}
+
+
+\subsection{3.2 Discounting and Present Value}
+
+\subsubsection{3.2.1 What It Is and Why It Matters}
+\textbf{Simple explanation:} A dollar today is worth more than a dollar ten years from now. This is due to two factors: \textit{time preference} (people generally prefer to receive benefits sooner rather than later) and \textit{opportunity cost} (money kept today can be invested to earn a return).
+
+\textbf{Why this matters for climate:} Climate change investments represent a massive mismatch in timing. The costs of climate policy (e.g., building a seawall, retrofitting a power grid) are paid \textit{today}, but the benefits (avoided flood damages, avoided climate warming) accrue slowly over \textit{decades}. If the discount rate is set too high, the math will erase the value of future generations' well-being, heavily biasing analysis against long-term climate action.
+
+\subsubsection{3.2.2 The Recommended Discount Rate}
+\textbf{Federal standard:} In alignment with the 2023 revisions to the federal Office of Management and Budget (OMB) Circular A-4, Minnesota state agencies must use a \textbf{central social discount rate of 2.0\%} when evaluating climate impacts and regulatory rules.
+\begin{itemize}[leftmargin=2em]
+    \item This replaces the outdated dual-rate system of 3\% and 7\%.
+    \item It is based on the 30-year average of inflation-protected U.S. Treasury returns.
+    \item \textbf{Social vs. private discounting:} State agencies should use the \textit{social} rate (2.0\%), which reflects the rate at which society as a whole trades off current consumption for future consumption. Private discount rates are appropriate for corporate hurdle rates, not public environmental well-being.
+\end{itemize}
+
+\subsubsection{3.2.3 How to Apply It}
+\textbf{Present Value Formula:} 
+\[ PV = \frac{FV}{(1 + r)^t} \]
+\textit{(Where PV = Present Value, FV = Future Value, r = discount rate, and t = years in the future)}
+
+\textbf{Worked Example:} A wetland restoration project will prevent a catastrophic \$100 million flood exactly \textbf{50 years from now}. How much is that avoided damage worth to policymakers today?
+\begin{itemize}[leftmargin=2em]
+    \item At the outdated \textbf{5\%} rate: $PV = \$100\text{M} / (1.05)^{50} =$ \textbf{\$8.7 million}. \textit{(The project looks like a poor investment.)}
+    \item At the required \textbf{2\%} rate: $PV = \$100\text{M} / (1.02)^{50} =$ \textbf{\$37.1 million}. \textit{(The long-term benefits are properly valued.)}
+\end{itemize}
+
+\textbf{Sensitivity analysis requirement:} Agencies must always test their results by running the analysis at \textbf{1.5\% and 2.5\%} alongside the central 2.0\% rate to demonstrate how sensitive the project's viability is to economic assumptions. For analyses extending beyond 50 years, analysts should consult Appendix C regarding \textit{Declining Discount Rates (DDRs)}.
+
+
+\subsection{3.3 Valuing Health Benefits}
+
+\subsubsection{3.3.1 Value of a Statistical Life (VSL)}
+\begin{itemize}[leftmargin=2em]
+    \item \textbf{What it is:} The VSL is widely misunderstood. It is \textbf{not} the ``price of a human life.'' Rather, it aggregates what a large group of people are willing to pay for small reductions in mortality risk. If 100,000 Minnesotans are each willing to pay \$100 to eliminate a 1-in-100,000 risk of death from extreme heat, the VSL is \$10 million ($100,000 \times \$100$).
+    \item \textbf{Application:} Agencies should follow current EPA or Department of Health and Human Services (HHS) guidance for base VSL estimates (typically around \$10M to \$12M) and adjust for inflation and real income growth over time.
+\end{itemize}
+
+\subsubsection{3.3.2 Valuing Non-Fatal Health Impacts (Morbidity)}
+Climate impacts—like wildfire smoke and extreme heat—cause immense non-fatal suffering (e.g., asthma attacks, ER visits, hospital admissions, lost work/school days). Analysts quantify these via two approaches:
+\begin{itemize}[leftmargin=2em]
+    \item \textbf{Cost of Illness (COI):} Strictly accounts for direct medical bills and lost wages. This is easier to measure but underestimates true value because it ignores human suffering.
+    \item \textbf{Willingness to Pay (WTP):} Captures COI \textit{plus} the intangible value of avoiding pain and suffering. WTP is the preferred economic metric when data is available.
+\end{itemize}
+
+\subsubsection{3.3.3 Health Co-Benefits of Climate Policy}
+Reducing fossil fuel combustion doesn't just lower global $CO_2$; it immediately lowers local toxic air pollution (fine particulate matter [$PM_{2.5}$], nitrogen oxides [$NO_x$], and sulfur dioxide [$SO_2$]). Because global climate benefits are spread across the world, \textbf{local health co-benefits are often the largest single monetized benefit category for the State of Minnesota}. 
+
+\textbf{Tool spotlight:} Analysts should use the EPA's \textbf{COBRA} (CO-Benefits Risk Assessment) screening model. COBRA allows a state analyst to input emission reductions at the county level and instantly outputs the monetized health benefits (avoided asthma, ER visits, mortality) specifically for Minnesota.
+
+
+\subsection{3.4 Valuing Ecosystem Services}
+
+\subsubsection{3.4.1 What Are Ecosystem Services?}
+Natural lands provide free economic services to the state that are traditionally invisible on balance sheets. These are categorized into four types:
+\begin{enumerate}[leftmargin=2em]
+    \item \textbf{Provisioning:} Tangible goods (e.g., food, timber, wild rice, fresh water).
+    \item \textbf{Regulating:} Systems control (e.g., wetlands absorbing floodwaters, trees sequestering carbon, insects pollinating crops).
+    \item \textbf{Supporting:} Foundational processes (e.g., nutrient cycling, soil formation).
+    \item \textbf{Cultural:} Non-material benefits (e.g., outdoor recreation, tourism, Tribal cultural practices).
+\end{enumerate}
+
+\subsubsection{3.4.2 Valuation Methods (Overview)}
+Because nature does not charge an invoice, analysts must deduce its value. Use this simple decision guide to select the right method:
+\begin{itemize}[leftmargin=2em]
+    \item \textbf{Revealed Preference:} Use when the value of nature is reflected in market behaviors. Methods include \textit{Hedonic Pricing} (e.g., homes near clean lakes sell for a premium) and the \textit{Travel Cost Method} (calculating what people spend to visit state parks).
+    \item \textbf{Stated Preference:} Use survey data to ask people what they would willingly pay to preserve a natural asset, even if they never visit it (\textit{Contingent Valuation}).
+    \item \textbf{Cost-Based:} Calculate what it would cost to build a gray-infrastructure equivalent. (e.g., \textit{Replacement Cost}: The value of a wetland is equal to the cost of building a concrete municipal water-treatment facility to do the same filtration job).
+    \item \textbf{Benefit Transfer:} \textit{The most practical tool for state analysts.} Instead of commissioning a brand new multi-year academic study, adapt the dollar values from existing, peer-reviewed ecosystem studies to your specific Minnesota context. This requires careful calibration of geography and scale.
+\end{itemize}
+
+
+\subsection{3.5 Understanding Externalities and Pollutant Types}
+
+To successfully apply the tools in Chapter 4, analysts must understand the underlying economic nature of the pollution they are analyzing. 
+
+\begin{itemize}[leftmargin=2em]
+    \item \textbf{What is an externality?} A negative externality occurs when the production or consumption of a good imposes an unintended cost on a third party who did not choose to incur it. GHG emissions are the ultimate negative externality: the benefits (cheap energy) are privatized by the emitter, while the costs (climate damages) are socialized onto the global public. This is the core economic rationale for climate policy.
+    \item \textbf{Pollutant classification:} Pollutants are classified by their behavior. They can be \textit{uniformly mixed} (spread evenly everywhere) or \textit{non-uniformly mixed} (concentrated locally); they can be \textit{cumulative} (build up over time) or \textit{non-cumulative} (dissipate quickly); and they can come from \textit{point sources} (a single smokestack) or \textit{non-point sources} (millions of tailpipes).
+    \item \textbf{Why GHGs are uniquely challenging:} GHGs represent a uniquely difficult market failure because they are \textbf{uniformly mixed} (a ton emitted in Minneapolis has the same global impact as a ton emitted in Mumbai), \textbf{cumulative} (they accumulate in the atmosphere for centuries, constraining us to a global carbon budget), and originate from both point and non-point sources.
+\end{itemize}

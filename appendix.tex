@@ -1,0 +1,224 @@
+\appendix
+\renewcommand{\thesection}{Appendix \Alph{section}}
+\renewcommand{\thesubsection}{\Alph{section}.\arabic{subsection}}
+
+% --- APPENDIX A ---
+\section{Glossary of Key Terms}
+\label{app:glossary}
+
+\textit{\textbf{Content Note:} This glossary provides standardized, plain-language definitions for the technical terminology used throughout the Climate Economic Analysis Guide (CEAG) to ensure consistency across all state agencies.}
+
+\begin{description}[leftmargin=1.5em, style=nextline, itemsep=0.5em]
+    \item[\textbf{\color{mnblue} Abatement}] The process of reducing the quantity of greenhouse gases emitted into the atmosphere.
+    \item[\textbf{\color{mnblue} Adaptation}] Adjustments in ecological, social, or economic systems in response to actual or expected climate stimuli and their effects. 
+    \item[\textbf{\color{mnblue} Business-as-Usual (BAU) / Counterfactual}] The baseline scenario representing what would happen if the proposed state policy or project were \textit{not} implemented.
+    \item[\textbf{\color{mnblue} Benefit-Cost Ratio (BCR)}] An indicator showing the relationship between the relative costs and benefits of a proposed project. A BCR greater than 1.0 indicates that benefits outweigh costs.
+    \item[\textbf{\color{mnblue} Co-benefits}] The added, often localized benefits that occur as a side-effect of a policy targeted at a global goal (e.g., the local reduction of asthma-inducing smog resulting from reducing global $CO_2$ emissions).
+    \item[\textbf{\color{mnblue} Cost-Benefit Analysis (CBA)}] A systematic approach to estimating the strengths and weaknesses of alternatives to determine which provides the best approach to achieving net benefits.
+    \item[\textbf{\color{mnblue} Cost-Effectiveness Analysis (CEA)}] A method used to compare the relative costs of two or more courses of action that share the exact same outcome (e.g., measuring dollars spent per ton of carbon reduced).
+    \item[\textbf{\color{mnblue} Discount Rate / Social Discount Rate (SDR)}] The interest rate used to determine the present value of future economic costs and benefits. The SDR reflects society's relative valuation on today's well-being versus the well-being of future generations.
+    \item[\textbf{\color{mnblue} Ecosystem Services}] The direct and indirect economic contributions of ecosystems to human well-being (provisioning, regulating, supporting, and cultural).
+    \item[\textbf{\color{mnblue} Externality}] A cost or benefit caused by a producer that is not financially incurred or received by that producer (e.g., a factory emitting pollution that causes local healthcare costs).
+    \item[\textbf{\color{mnblue} Greenhouse Gas (GHG)}] Gases that trap heat in the atmosphere, primarily Carbon Dioxide ($CO_2$), Methane ($CH_4$), and Nitrous Oxide ($N_2O$).
+    \item[\textbf{\color{mnblue} Maladaptation}] Actions that may lead to increased risk of adverse climate-related outcomes, increased vulnerability, or diminished welfare, now or in the future.
+    \item[\textbf{\color{mnblue} Marginal Abatement Cost (MAC)}] The cost of eliminating one additional unit of pollution.
+    \item[\textbf{\color{mnblue} Mitigation}] Human intervention to reduce the sources or enhance the sinks of greenhouse gases.
+    \item[\textbf{\color{mnblue} Net Present Value (NPV)}] The difference between the present value of all cash inflows (benefits) and the present value of all cash outflows (costs) over a period of time.
+    \item[\textbf{\color{mnblue} Net-Zero}] A state in which the greenhouse gases going into the atmosphere are balanced by removal out of the atmosphere.
+    \item[\textbf{\color{mnblue} Regulatory Impact Analysis (RIA)}] A systemic approach to assessing the positive and negative effects of proposed and existing regulations and non-regulatory alternatives.
+    \item[\textbf{\color{mnblue} Social Cost of Greenhouse Gases (SC-GHG)}] The monetary value of the net harm to society associated with adding a small amount of a given greenhouse gas to the atmosphere in a given year.
+    \item[\textbf{\color{mnblue} Shared Socioeconomic Pathways (SSPs)}] Scenarios of projected global socioeconomic changes up to 2100 used to derive greenhouse gas emissions scenarios.
+    \item[\textbf{\color{mnblue} Value of a Statistical Life (VSL)}] The local rate of tradeoff between fatality risk and money, used to monetize the health benefits of environmental regulations.
+\end{description}
+
+\newpage
+% --- APPENDIX B ---
+\section{Recommended Data Sources and Tools}
+\label{app:data}
+
+Analysts should consult the following centralized repositories and official tools. Links and versions will be updated annually on the state's internal climate portal.
+
+\begin{itemize}[leftmargin=2em, itemsep=1em]
+    \item \textbf{EPA SC-GHG Estimates (2023 Update):} The official federal dataset for the Social Cost of Carbon, Methane, and Nitrous Oxide. \textit{(Use the 2.0\% near-term discount rate tables).}
+    \item \textbf{OMB Circular A-4 (2023 Revision):} The foundational federal guidance document on conducting Regulatory Analysis, establishing the 2.0\% standard discount rate and equity weighting protocols.
+    \item \textbf{EPA COBRA (CO-Benefits Risk Assessment):} A screening model that estimates the air quality and health impacts of different emissions scenarios at the state and county level, instantly monetizing avoided mortality and respiratory illnesses.
+    \item \textbf{EPA EJScreen:} The EPA's environmental justice mapping and screening tool that provides a nationally consistent dataset and approach for combining environmental and demographic indicators.
+    \item \textbf{Cumulative Resilience Screening Index (CRSI):} A localized framework for identifying cumulative vulnerability to natural hazards across Minnesota municipalities.
+    \item \textbf{Minnesota GHG Inventory Technical Support Document:} The official MPCA (Minnesota Pollution Control Agency) accounting of state emissions by sector, used to establish BAU baselines.
+    \item \textbf{Minnesota Climate Action Framework (CAF):} The overarching policy document setting state targets for 2030 and 2050.
+    \item \textbf{Minnesota 2020 Climate Change Risk Assessment:} The baseline physical science report detailing the ``Hotter and Wetter'' trajectory and primary physical risks to the state.
+\end{itemize}
+
+\newpage
+% --- APPENDIX C ---
+\section{Technical Reference (Formulas and Derivations)}
+\label{app:formulas}
+
+This section contains the mathematical frameworks referenced in the main text.
+
+\textit{Word conversion note: Under each displayed formula, a plain LaTeX input line is provided so you can copy it directly into Word Equation Editor (press Alt+= in Word, then paste).}
+
+\newcommand{\wordlatex}[1]{%
+  \noindent\textit{Word equation input (LaTeX):}\\
+  \begin{quote}\small\ttfamily\raggedright\detokenize{#1}\end{quote}
+}
+
+\subsection{C.1 Present Value, NPV, and BCR}
+\textbf{Present Value (PV):} Brings a future value ($FV$) into today's dollars based on the time in years ($t$) and the discount rate ($r$).
+%\begin{equation}
+%    PV = \frac{FV}{(1 + r)^t}
+%\end{equation}
+\wordlatex{PV = \frac{FV}{(1 + r)^t}}
+
+\textbf{Net Present Value (NPV):} The sum of all discounted benefits ($B_t$) minus all discounted costs ($C_t$) over the lifespan of the project ($T$).
+%\begin{equation}
+%    NPV = \sum_{t=0}^{T} \frac{B_t - C_t}{(1 + r)^t}
+%\end{equation}
+\wordlatex{NPV = \sum_{t=0}^{T} \frac{B_t - C_t}{(1 + r)^t}}
+
+\textbf{Benefit-Cost Ratio (BCR):} Evaluates economic efficiency.
+%\begin{equation}
+%    BCR = \frac{\sum_{t=0}^{T} PV(B_t)}{\sum_{t=0}^{T} PV(C_t)}
+%\end{equation}
+\wordlatex{BCR = \frac{\sum_{t=0}^{T} PV(B_t)}{\sum_{t=0}^{T} PV(C_t)}}
+
+\subsection{C.2 The Ramsey Framework for Social Discounting}
+The 2.0\% state discount rate is grounded in the Ramsey Equation, which calculates the optimal Social Discount Rate ($SDR$ or $r$):
+%\begin{equation}
+%    SDR = \rho + (\eta \cdot g)
+%\end{equation}
+\wordlatex{SDR = \rho + (\eta \cdot g)}
+Where:
+\begin{itemize}[leftmargin=2em]
+    \item $\rho$ = Pure rate of time preference (impatience).
+    \item $\eta$ = Elasticity of the marginal utility of consumption (how much less a dollar matters as society gets richer).
+    \item $g$ = Expected growth rate of per capita consumption.
+\end{itemize}
+
+\textbf{Declining Discount Rates (DDRs):} For policies with impacts extending beyond 50 years, the assumption of constant economic growth ($g$) breaks down due to systemic climate risk. Analysts modeling multi-generational infrastructure should apply a Declining Discount Rate schedule (e.g., dropping from 2.0\% to 1.5\% to 1.0\% over century-long horizons) to prevent the mathematical erasure of distant generations.
+
+\subsection{C.3 Equity and Distributional Formulas}
+\textbf{Environmental Gini Coefficient ($G$):} Adapts the standard economic Gini to measure the inequality of pollution exposure across a population.
+%\begin{equation}
+%    G = 1 - \sum_{k=1}^{n} (X_k - X_{k-1})(Y_k + Y_{k-1})
+%\end{equation}
+\wordlatex{G = 1 - \sum_{k=1}^{n} (X_k - X_{k-1})(Y_k + Y_{k-1})}
+Where $X$ is the cumulative proportion of the population and $Y$ is the cumulative proportion of the environmental burden. A $G$ of 0 is perfect equity; a $G$ approaching 1 indicates severe localized pollution hotspots.
+
+\textbf{Minority-to-White Exposure Ratio ($ER$):} Used to quantify distributional justice and disproportionate impacts in air quality rules.
+%\begin{equation}
+%    ER = \frac{ \frac{\sum (P_{minority, i} \times C_i)}{\sum P_{minority, i}} }{ \frac{\sum (P_{white, i} \times C_i)}{\sum P_{white, i}} }
+%\end{equation}
+\wordlatex{ER = \frac{ \frac{\sum (P_{minority, i} \times C_i)}{\sum P_{minority, i}} }{ \frac{\sum (P_{white, i} \times C_i)}{\sum P_{white, i}} }}
+Where $P$ is the respective population in census tract $i$ and $C_i$ is the concentration of the pollutant in tract $i$.
+
+\subsection{C.4 Physical and Sector Modeling}
+\textbf{Transportation Fleet Emissions Model:}
+%\begin{equation}
+%    E_{total} = \sum_{i} \left( VMT_i \times EF_i \right)
+%\end{equation}
+\wordlatex{E_{total} = \sum_{i} \left( VMT_i \times EF_i \right)}
+Where $E_{total}$ is total emissions, $i$ is the vehicle class, $VMT$ is Vehicle Miles Traveled, and $EF$ is the specific Emission Factor (g/mile) for that class.
+
+\textbf{Net Carbon Sequestration Integral (Natural Lands):}
+To calculate the total carbon benefit of a natural land asset over time $T$, accounting for the baseline scenario:
+%\begin{equation}
+%    \text{Net Sequestration} = \int_{0}^{T} \left[ Seq_{policy}(t) - Seq_{BAU}(t) \right] dt
+%\end{equation}
+\wordlatex{\text{Net Sequestration} = \int_{0}^{T} \left[ Seq_{policy}(t) - Seq_{BAU}(t) \right] dt}
+
+\textbf{Climate Risk Function (Adaptation):}
+A conceptual equation used to scope adaptation investments:
+%\begin{equation}
+%    Risk = f(Hazard \times Exposure \times Vulnerability)
+%\end{equation}
+\wordlatex{Risk = f(Hazard \times Exposure \times Vulnerability)}
+State policy can rarely change the weather \textit{Hazard}, but it can alter \textit{Exposure} (e.g., moving infrastructure out of floodplains) and \textit{Vulnerability} (e.g., weatherization).
+
+\newpage
+% --- APPENDIX D ---
+\section{Federal Guidance Summary}
+\label{app:federal}
+
+State climate economic analysis does not exist in a vacuum. The methodologies in this guide are strictly harmonized with the massive 2023 updates to U.S. federal regulatory guidance. 
+
+\subsection{D.1 OMB Circular A-4 (2023 Revision)}
+For the first time since 2003, the Office of Management and Budget overhauled Circular A-4, which governs all federal regulatory analysis. Key changes that Minnesota state agencies must mirror include:
+\begin{itemize}[leftmargin=2em]
+    \item \textbf{Discount Rate Reduction:} The default rate was lowered from 3\% (with a 7\% upper bound) to a central rate of \textbf{2.0\%}, reflecting modern macroeconomic realities of lower long-term interest rates. 
+    \item \textbf{Global Framing:} Circular A-4 explicitly allows for the accounting of global climate benefits (the SC-GHG), breaking from previous mandates that forced agencies to artificially restrict climate damages to the domestic borders of the United States.
+    \item \textbf{Distributional Analysis:} The revision heavily emphasizes calculating and reporting regulatory impacts on specific income groups and marginalized demographics, moving equity to the center of CBA.
+\end{itemize}
+
+\subsection{D.2 EPA SC-GHG Methodology Update (2023)}
+The EPA completely restructured the Integrated Assessment Models used to calculate the Social Cost of Greenhouse Gases. Key updates include:
+\begin{itemize}[leftmargin=2em]
+    \item \textbf{Higher Valuation:} The central value of carbon drastically increased (from roughly \$51/ton to \$190/ton for 2020 emissions at a 2\% discount rate).
+    \item \textbf{Climate Science Updates:} The models now incorporate state-of-the-art sea-level rise projections, temperature-mortality relationships, and agricultural yield impacts that were previously ignored.
+    \item \textbf{Non-Fatal Impacts:} For the first time, the models account for non-fatal (morbidity) impacts of climate change, such as the economic cost of widespread heat-stress illness.
+\end{itemize}
+
+\subsection{D.3 Monitoring for Updates}
+Because federal models update iteratively as climate science advances, state agency analysts should establish a recurring annual review of the EPA's National Center for Environmental Economics (NCEE) repository and the Council of Economic Advisers (CEA) periodic reviews to ensure state spreadsheets utilize the most recent data vintages.
+
+\newpage
+% --- APPENDIX E ---
+\section{The Transparency Checklist (Reproducible Template)}
+\label{app:checklist}
+
+\textit{Instructions: Analysts must complete this form and append it to the final economic analysis report for any major climate policy, rule, or infrastructure investment. This ensures methodological transparency for state decision-makers.}
+
+\vspace{1em}
+
+\begin{center}
+    {\Large \textbf{\color{mnblue} CLIMATE ECONOMIC ANALYSIS: TRANSPARENCY CHECKLIST}}
+\end{center}
+\vspace{0.5em}
+
+\noindent\textbf{Project/Policy Title:} \hrulefill \\
+\vspace{0.8em}
+\noindent\textbf{Lead Agency:} \hrulefill \hspace{2em} \textbf{Date:} \hrulefill \\
+\vspace{0.8em}
+\noindent\textbf{Analyst Name(s):} \hrulefill 
+\vspace{1.5em}
+
+\renewcommand{\arraystretch}{1.8}
+\noindent\begin{tabularx}{\textwidth}{|>{\tablecellpad}c|>{\tablecellpad\raggedright\arraybackslash}X|}
+\hline
+\rowcolor{mnblue!15}
+\multicolumn{2}{|c|}{\tablecellpad\textbf{Part 1: Foundational Assumptions}} \\
+\hline
+$\square$ & \textbf{Baseline Scenario:} The ``Business-as-Usual'' (BAU) counterfactual is explicitly defined and documented in Section \hrulefill \\
+\hline
+$\square$ & \textbf{Discount Rate:} A central Social Discount Rate of \textbf{2.0\%} was utilized for the primary net-benefit calculation. \\
+\hline
+$\square$ & \textbf{SC-GHG Values:} The analysis applies the EPA 2023 SC-GHG estimates. \\ 
+& \textit{Specify Vintage/Year used for reductions: \hrulefill} \\
+\hline
+\rowcolor{mnblue!15}
+\multicolumn{2}{|c|}{\tablecellpad\textbf{Part 2: Methodology \& Scope}} \\
+\hline
+$\square$ & \textbf{Analysis Type:} The primary evaluation method is (check one): \\
+& $\bigcirc$ Cost-Benefit (CBA) \hspace{1em} $\bigcirc$ Cost-Effectiveness (CEA) \hspace{1em} $\bigcirc$ Reg. Impact (RIA) \\
+\hline
+$\square$ & \textbf{Time Horizon:} The analysis evaluates impacts over a period of \hrulefill years, and the rationale for this boundary is provided. \\
+\hline
+$\square$ & \textbf{Non-Monetized Impacts:} Impacts that could not be assigned a dollar value (e.g., cultural assets, unmodeled ecological risks) are clearly listed in narrative format in Section \hrulefill \\
+\hline
+\rowcolor{mnblue!15}
+\multicolumn{2}{|c|}{\tablecellpad\textbf{Part 3: Uncertainty \& Equity}} \\
+\hline
+$\square$ & \textbf{Sensitivity Analysis:} Results were stress-tested using alternative discount rates (e.g., 1.5\% and 2.5\%) and alternative SC-GHG parameters. Final metrics are reported as ranges rather than single point estimates. \\
+\hline
+$\square$ & \textbf{Distributional Screening:} The geographic footprint of the policy was mapped against EJScreen or CRSI to identify overlaps with vulnerable communities. \\
+\hline
+$\square$ & \textbf{Incidence Assessment:} The analysis explicitly identifies who bears the financial costs and who receives the monetized health/environmental benefits. \\
+\hline
+\end{tabularx}
+\vspace{1.5em}
+
+\noindent\textbf{Analyst Certification:} \\
+\textit{I certify that this economic analysis aligns with the methodologies and required parameters set forth in the State of Minnesota Climate Economic Analysis Guide (CEAG).}
+
+\vspace{1.5em}
+\noindent\textbf{Signature:} \hrulefill \hspace{2em} \textbf{Date:} \hrulefill

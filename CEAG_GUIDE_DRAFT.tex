@@ -1,0 +1,1425 @@
+\documentclass[11pt, letterpaper]{article}
+
+% --- Essential Packages ---
+\usepackage{iftex}
+\ifPDFTeX
+    \usepackage[utf8]{inputenc}
+    \usepackage[T1]{fontenc}
+    \usepackage{helvet}
+    \renewcommand{\familydefault}{\sfdefault}
+\else
+    \usepackage{fontspec}
+    \IfFontExistsTF{Calibri}{%
+        \setmainfont{Calibri}
+        \setsansfont{Calibri}
+    }{%
+        \setmainfont{TeX Gyre Heros}
+        \setsansfont{TeX Gyre Heros}
+    }
+\fi
+\usepackage[margin=1in]{geometry}
+\usepackage{graphicx}
+\usepackage{pdfpages}
+\usepackage[table]{xcolor}
+\usepackage{tabularx}
+\renewcommand{\tabularxcolumn}[1]{m{#1}}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{hyperref}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{setspace}
+\usepackage{fancyhdr}
+\arrayrulecolor[HTML]{BFBFBF}
+\setlength{\arrayrulewidth}{0.5pt}
+\newcommand{\tablecellpad}{\rule[-3pt]{0pt}{\dimexpr\ht\strutbox+\dp\strutbox+6pt\relax}}
+\renewcommand{\toprule}{\hline}
+\renewcommand{\midrule}{\hline}
+\renewcommand{\bottomrule}{\hline}
+
+% --- Custom Color Palette ---
+\definecolor{mnblue}{RGB}{0, 56, 101}        % State of MN Theme Blue
+\definecolor{mitigation}{HTML}{78BE21}   % SeaGreen for Mitigation
+\definecolor{adaptation}{HTML}{008EAA}  % DodgerBlue for Adaptation
+\definecolor{equity}{HTML}{8D3F2B}        % Rust/Orange for Equity
+\definecolor{rowgray}{HTML}{F2F2F2}
+\definecolor{tableheadergray}{HTML}{D9D9D9}
+% --- Word-Conversion-Safe Icon Badges ---
+\newcommand{\iconbadge}[1]{\fbox{\scriptsize\textbf{#1}}}
+\newcommand{\faLeaf}{\iconbadge{M}}
+\newcommand{\faShieldAlt}{\iconbadge{A}}
+\newcommand{\faBalanceScale}{\iconbadge{E}}
+\newcommand{\faCogs}{\textcolor{mnblue}{\iconbadge{T}}}
+\newcommand{\faCheckSquare}{\fbox{\scriptsize$\checkmark$}}
+\newcommand{\faExclamationTriangle}{\iconbadge{!}}
+\newcommand{\faClipboardCheck}{\iconbadge{CHK}}
+\newcommand{\faInfoCircle}{\iconbadge{i}}
+
+% --- Document Formatting ---
+% Clean, modern section headers
+\titleformat{\section}{\LARGE\bfseries\color{mnblue}}{}{0em}{}[\vspace{-0.5em}\rule{\textwidth}{1.5pt}]
+\titleformat{\subsection}{\Large\bfseries\color{mnblue}}{}{0em}{}
+\titleformat{\subsubsection}{\large\bfseries\color{mnblue}}{}{0em}{}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setstretch{1.13}
+\setlist[itemize]{leftmargin=0.25in}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyfoot[L]{{\footnotesize\color[HTML]{BFBFBF}Climate Economic Analysis Guide | Version 0}}
+\fancyfoot[R]{{\footnotesize\color[HTML]{BFBFBF}\thepage}}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+\fancypagestyle{plain}{%
+    \fancyhf{}
+    \fancyfoot[L]{{\footnotesize\color[HTML]{BFBFBF}Climate Economic Analysis Guide}}
+    \fancyfoot[R]{{\footnotesize\color[HTML]{BFBFBF}\thepage}}
+    \renewcommand{\headrulewidth}{0pt}
+    \renewcommand{\footrulewidth}{0pt}
+}
+
+% Hyperlink setup
+\hypersetup{
+    colorlinks=true,
+    linkcolor=mnblue,
+    urlcolor=mnblue,
+    pdftitle={Climate Economic Analysis Guide (CEAG) - Front Matter}
+}
+
+\begin{document}
+\raggedright
+
+% ==========================================
+% TITLE PAGE
+% ==========================================
+\begin{titlepage}
+    \vspace*{\fill}
+    \begin{center}
+    \begin{minipage}{0.86\textwidth}
+    \raggedright
+    \IfFileExists{horizontal-logo-01-01_tcm1049-260873.jpg}{%
+        \includegraphics[width=0.40\textwidth]{horizontal-logo-01-01_tcm1049-260873.jpg}\par
+    }{%
+        \includegraphics[width=0.40\textwidth]{../horizontal-logo-01-01_tcm1049-260873.jpg}\par
+    }
+    \vspace{12pt}
+    {\color{black}\rule{\textwidth}{0.8pt}\par}
+    \vspace{3pt}
+    {\fontsize{24}{29}\selectfont \bfseries \color{mnblue} Climate Economic Analysis Guide (CEAG)\par}
+    \vspace{5pt}
+    {\fontsize{14}{17}\selectfont \color{mnblue} Revised Edition\par}
+    \vspace{5pt}
+    {\fontsize{14}{17}\selectfont \color{mnblue} 03/10/2026\par}
+    \vspace{5pt}
+    {\color{black}\rule{\textwidth}{0.8pt}\par}
+    \end{minipage}
+    \end{center}
+    \vspace*{\fill}
+\end{titlepage}
+
+\newpage
+\input{front.tex}
+
+% ==========================================
+% CHAPTER 1: INTRODUCTION
+% ==========================================
+\newpage
+\section{1 Introduction: Why This Guide Exists}
+\input{1_intro}
+
+% ==========================================
+% CHAPTER 2: CLIMATE CHANGE IN MINNESOTA
+% ==========================================
+\newpage
+\section{2 Climate Change in Minnesota: Risks and Impacts}
+\input{2_risks}
+
+% ==========================================
+% CHAPTER 3: KEY CONCEPTS AND METRICS
+% ==========================================
+\newpage
+\section{3 Key Concepts and Metrics}
+\input{3_key_concepts}
+
+% ==========================================
+% CHAPTER 4: ANALYTICAL METHODS
+% ==========================================
+\newpage
+\section{4 Analytical Methods: A Practical Toolkit}
+\input{4_analytical_methods}
+
+% ==========================================
+% CHAPTER 5: APPLYING THE FRAMEWORK
+% ==========================================
+\newpage
+\section{5 Applying the Framework: Minnesota's Priority Sectors}
+\input{5_applying_the_framework}
+
+% ==========================================
+% CHAPTER 6: EQUITY IN CLIMATE ECONOMIC ANALYSIS
+% ==========================================
+\newpage
+\section{6 Equity in Climate Economic Analysis}
+\input{6_equity}
+
+% ==========================================
+% CHAPTER 7: POLICY DESIGN BASICS
+% ==========================================
+\newpage
+\section{7 Policy Design Basics}
+\input{7_policy}
+
+% ==========================================
+% APPENDICES
+% ==========================================
+\newpage
+\input{appendix}
+
+\clearpage
+
+\end{document}\documentclass[11pt, letterpaper]{article}
+
+% --- Essential Packages ---
+\usepackage{iftex}
+\ifPDFTeX
+    \usepackage[utf8]{inputenc}
+    \usepackage[T1]{fontenc}
+    \usepackage{helvet}
+    \renewcommand{\familydefault}{\sfdefault}
+\else
+    \usepackage{fontspec}
+    \IfFontExistsTF{Calibri}{%
+        \setmainfont{Calibri}
+        \setsansfont{Calibri}
+    }{%
+        \setmainfont{TeX Gyre Heros}
+        \setsansfont{TeX Gyre Heros}
+    }
+\fi
+\usepackage[margin=1in]{geometry}
+\usepackage{graphicx}
+\usepackage{pdfpages}
+\usepackage[table]{xcolor}
+\usepackage{tabularx}
+\renewcommand{\tabularxcolumn}[1]{m{#1}}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{hyperref}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{setspace}
+\usepackage{fancyhdr}
+\arrayrulecolor[HTML]{BFBFBF}
+\setlength{\arrayrulewidth}{0.5pt}
+\newcommand{\tablecellpad}{\rule[-3pt]{0pt}{\dimexpr\ht\strutbox+\dp\strutbox+6pt\relax}}
+\renewcommand{\toprule}{\hline}
+\renewcommand{\midrule}{\hline}
+\renewcommand{\bottomrule}{\hline}
+
+% --- Custom Color Palette ---
+\definecolor{mnblue}{RGB}{0, 56, 101}        % State of MN Theme Blue
+\definecolor{mitigation}{HTML}{78BE21}   % SeaGreen for Mitigation
+\definecolor{adaptation}{HTML}{008EAA}  % DodgerBlue for Adaptation
+\definecolor{equity}{HTML}{8D3F2B}        % Rust/Orange for Equity
+\definecolor{rowgray}{HTML}{F2F2F2}
+\definecolor{tableheadergray}{HTML}{D9D9D9}
+% --- Word-Conversion-Safe Icon Badges ---
+\newcommand{\iconbadge}[1]{\fbox{\scriptsize\textbf{#1}}}
+\newcommand{\faLeaf}{\iconbadge{M}}
+\newcommand{\faShieldAlt}{\iconbadge{A}}
+\newcommand{\faBalanceScale}{\iconbadge{E}}
+\newcommand{\faCogs}{\textcolor{mnblue}{\iconbadge{T}}}
+\newcommand{\faCheckSquare}{\fbox{\scriptsize$\checkmark$}}
+\newcommand{\faExclamationTriangle}{\iconbadge{!}}
+\newcommand{\faClipboardCheck}{\iconbadge{CHK}}
+\newcommand{\faInfoCircle}{\iconbadge{i}}
+
+% --- Document Formatting ---
+% Clean, modern section headers
+\titleformat{\section}{\LARGE\bfseries\color{mnblue}}{}{0em}{}[\vspace{-0.5em}\rule{\textwidth}{1.5pt}]
+\titleformat{\subsection}{\Large\bfseries\color{mnblue}}{}{0em}{}
+\titleformat{\subsubsection}{\large\bfseries\color{mnblue}}{}{0em}{}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setstretch{1.13}
+\setlist[itemize]{leftmargin=0.25in}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyfoot[L]{{\footnotesize\color[HTML]{BFBFBF}Climate Economic Analysis Guide | Version 0}}
+\fancyfoot[R]{{\footnotesize\color[HTML]{BFBFBF}\thepage}}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+\fancypagestyle{plain}{%
+    \fancyhf{}
+    \fancyfoot[L]{{\footnotesize\color[HTML]{BFBFBF}Climate Economic Analysis Guide}}
+    \fancyfoot[R]{{\footnotesize\color[HTML]{BFBFBF}\thepage}}
+    \renewcommand{\headrulewidth}{0pt}
+    \renewcommand{\footrulewidth}{0pt}
+}
+
+% Hyperlink setup
+\hypersetup{
+    colorlinks=true,
+    linkcolor=mnblue,
+    urlcolor=mnblue,
+    pdftitle={Climate Economic Analysis Guide (CEAG) - Front Matter}
+}
+
+\begin{document}
+\raggedright
+
+% ==========================================
+% TITLE PAGE
+% ==========================================
+\begin{titlepage}
+    \vspace*{\fill}
+    \begin{center}
+    \begin{minipage}{0.86\textwidth}
+    \raggedright
+    \IfFileExists{horizontal-logo-01-01_tcm1049-260873.jpg}{%
+        \includegraphics[width=0.40\textwidth]{horizontal-logo-01-01_tcm1049-260873.jpg}\par
+    }{%
+        \includegraphics[width=0.40\textwidth]{../horizontal-logo-01-01_tcm1049-260873.jpg}\par
+    }
+    \vspace{12pt}
+    {\color{black}\rule{\textwidth}{0.8pt}\par}
+    \vspace{3pt}
+    {\fontsize{24}{29}\selectfont \bfseries \color{mnblue} Climate Economic Analysis Guide (CEAG)\par}
+    \vspace{5pt}
+    {\fontsize{14}{17}\selectfont \color{mnblue} Revised Edition\par}
+    \vspace{5pt}
+    {\fontsize{14}{17}\selectfont \color{mnblue} 03/10/2026\par}
+    \vspace{5pt}
+    {\color{black}\rule{\textwidth}{0.8pt}\par}
+    \end{minipage}
+    \end{center}
+    \vspace*{\fill}
+\end{titlepage}
+
+\newpage
+\input{front.tex}
+
+% ==========================================
+% CHAPTER 1: INTRODUCTION
+% ==========================================
+\newpage
+\section{1 Introduction: Why This Guide Exists}
+\input{1_intro}
+
+% ==========================================
+% CHAPTER 2: CLIMATE CHANGE IN MINNESOTA
+% ==========================================
+\newpage
+\section{2 Climate Change in Minnesota: Risks and Impacts}
+\input{2_risks}
+
+% ==========================================
+% CHAPTER 3: KEY CONCEPTS AND METRICS
+% ==========================================
+\newpage
+\section{3 Key Concepts and Metrics}
+\input{3_key_concepts}
+
+% ==========================================
+% CHAPTER 4: ANALYTICAL METHODS
+% ==========================================
+\newpage
+\section{4 Analytical Methods: A Practical Toolkit}
+\input{4_analytical_methods}
+
+% ==========================================
+% CHAPTER 5: APPLYING THE FRAMEWORK
+% ==========================================
+\newpage
+\section{5 Applying the Framework: Minnesota's Priority Sectors}
+\input{5_applying_the_framework}
+
+% ==========================================
+% CHAPTER 6: EQUITY IN CLIMATE ECONOMIC ANALYSIS
+% ==========================================
+\newpage
+\section{6 Equity in Climate Economic Analysis}
+\input{6_equity}
+
+% ==========================================
+% CHAPTER 7: POLICY DESIGN BASICS
+% ==========================================
+\newpage
+\section{7 Policy Design Basics}
+\input{7_policy}
+
+% ==========================================
+% APPENDICES
+% ==========================================
+\newpage
+\input{appendix}
+
+\clearpage
+
+\end{document}\documentclass[11pt, letterpaper]{article}
+
+% --- Essential Packages ---
+\usepackage{iftex}
+\ifPDFTeX
+    \usepackage[utf8]{inputenc}
+    \usepackage[T1]{fontenc}
+    \usepackage{helvet}
+    \renewcommand{\familydefault}{\sfdefault}
+\else
+    \usepackage{fontspec}
+    \IfFontExistsTF{Calibri}{%
+        \setmainfont{Calibri}
+        \setsansfont{Calibri}
+    }{%
+        \setmainfont{TeX Gyre Heros}
+        \setsansfont{TeX Gyre Heros}
+    }
+\fi
+\usepackage[margin=1in]{geometry}
+\usepackage{graphicx}
+\usepackage{pdfpages}
+\usepackage[table]{xcolor}
+\usepackage{tabularx}
+\renewcommand{\tabularxcolumn}[1]{m{#1}}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{fontawesome5} % For the visual navigator icons
+\providecommand{\faShieldAlt}{\faIcon{shield-alt}}
+\usepackage{hyperref}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{setspace}
+\usepackage{fancyhdr}
+\arrayrulecolor[HTML]{BFBFBF}
+\setlength{\arrayrulewidth}{0.5pt}
+\newcommand{\tablecellpad}{\rule[-3pt]{0pt}{\dimexpr\ht\strutbox+\dp\strutbox+6pt\relax}}
+\renewcommand{\toprule}{\hline}
+\renewcommand{\midrule}{\hline}
+\renewcommand{\bottomrule}{\hline}
+
+% --- Custom Color Palette ---
+\definecolor{mnblue}{RGB}{0, 56, 101}        % State of MN Theme Blue
+\definecolor{mitigation}{HTML}{78BE21}   % SeaGreen for Mitigation
+\definecolor{adaptation}{HTML}{008EAA}  % DodgerBlue for Adaptation
+\definecolor{equity}{HTML}{8D3F2B}        % Rust/Orange for Equity
+\definecolor{rowgray}{HTML}{F2F2F2}
+\definecolor{tableheadergray}{HTML}{D9D9D9}
+
+% --- Document Formatting ---
+% Clean, modern section headers
+\titleformat{\section}{\LARGE\bfseries\color{mnblue}}{}{0em}{}[\vspace{-0.5em}\rule{\textwidth}{1.5pt}]
+\titleformat{\subsection}{\Large\bfseries\color{mnblue}}{}{0em}{}
+\titleformat{\subsubsection}{\large\bfseries\color{mnblue}}{}{0em}{}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setstretch{1.13}
+\setlist[itemize]{leftmargin=0.25in}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyfoot[L]{{\footnotesize\color[HTML]{BFBFBF}Climate Economic Analysis Guide | Version 0}}
+\fancyfoot[R]{{\footnotesize\color[HTML]{BFBFBF}\thepage}}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+\fancypagestyle{plain}{%
+    \fancyhf{}
+    \fancyfoot[L]{{\footnotesize\color[HTML]{BFBFBF}Climate Economic Analysis Guide}}
+    \fancyfoot[R]{{\footnotesize\color[HTML]{BFBFBF}\thepage}}
+    \renewcommand{\headrulewidth}{0pt}
+    \renewcommand{\footrulewidth}{0pt}
+}
+
+% Hyperlink setup
+\hypersetup{
+    colorlinks=true,
+    linkcolor=mnblue,
+    urlcolor=mnblue,
+    pdftitle={Climate Economic Analysis Guide (CEAG) - Front Matter}
+}
+
+\begin{document}
+\raggedright
+
+% ==========================================
+% TITLE PAGE
+% ==========================================
+\begin{titlepage}
+    \vspace*{\fill}
+    \begin{center}
+    \begin{minipage}{0.86\textwidth}
+    \raggedright
+    \IfFileExists{horizontal-logo-01-01_tcm1049-260873.jpg}{%
+        \includegraphics[width=0.40\textwidth]{horizontal-logo-01-01_tcm1049-260873.jpg}\par
+    }{%
+        \includegraphics[width=0.40\textwidth]{../horizontal-logo-01-01_tcm1049-260873.jpg}\par
+    }
+    \vspace{12pt}
+    {\color{black}\rule{\textwidth}{0.8pt}\par}
+    \vspace{3pt}
+    {\fontsize{24}{29}\selectfont \bfseries \color{mnblue} Climate Economic Analysis Guide (CEAG)\par}
+    \vspace{5pt}
+    {\fontsize{14}{17}\selectfont \color{mnblue} Revised Edition\par}
+    \vspace{5pt}
+    {\fontsize{14}{17}\selectfont \color{mnblue} 03/10/2026\par}
+    \vspace{5pt}
+    {\color{black}\rule{\textwidth}{0.8pt}\par}
+    \end{minipage}
+    \end{center}
+    \vspace*{\fill}
+\end{titlepage}
+
+\newpage
+\input{front.tex}
+
+% ==========================================
+% CHAPTER 1: INTRODUCTION
+% ==========================================
+\newpage
+\section{1 Introduction: Why This Guide Exists}
+\input{1_intro}
+
+% ==========================================
+% CHAPTER 2: CLIMATE CHANGE IN MINNESOTA
+% ==========================================
+\newpage
+\section{2 Climate Change in Minnesota: Risks and Impacts}
+\input{2_risks}
+
+% ==========================================
+% CHAPTER 3: KEY CONCEPTS AND METRICS
+% ==========================================
+\newpage
+\section{3 Key Concepts and Metrics}
+\input{3_key_concepts}
+
+% ==========================================
+% CHAPTER 4: ANALYTICAL METHODS
+% ==========================================
+\newpage
+\section{4 Analytical Methods: A Practical Toolkit}
+\input{4_analytical_methods}
+
+% ==========================================
+% CHAPTER 5: APPLYING THE FRAMEWORK
+% ==========================================
+\newpage
+\section{5 Applying the Framework: Minnesota's Priority Sectors}
+\input{5_applying_the_framework}
+
+% ==========================================
+% CHAPTER 6: EQUITY IN CLIMATE ECONOMIC ANALYSIS
+% ==========================================
+\newpage
+\section{6 Equity in Climate Economic Analysis}
+\input{6_equity}
+
+% ==========================================
+% CHAPTER 7: POLICY DESIGN BASICS
+% ==========================================
+\newpage
+\section{7 Policy Design Basics}
+\input{7_policy}
+
+% ==========================================
+% APPENDICES
+% ==========================================
+\newpage
+\input{appendix}
+
+\clearpage
+
+\end{document}\documentclass[11pt, letterpaper]{article}
+
+% --- Essential Packages ---
+\usepackage{iftex}
+\ifPDFTeX
+    \usepackage[utf8]{inputenc}
+    \usepackage[T1]{fontenc}
+    \usepackage{helvet}
+    \renewcommand{\familydefault}{\sfdefault}
+\else
+    \usepackage{fontspec}
+    \IfFontExistsTF{Calibri}{%
+        \setmainfont{Calibri}
+        \setsansfont{Calibri}
+    }{%
+        \setmainfont{TeX Gyre Heros}
+        \setsansfont{TeX Gyre Heros}
+    }
+\fi
+\usepackage[margin=1in]{geometry}
+\usepackage{graphicx}
+\usepackage{pdfpages}
+\usepackage[table]{xcolor}
+\usepackage{tabularx}
+\renewcommand{\tabularxcolumn}[1]{m{#1}}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{fontawesome5} % For the visual navigator icons
+\providecommand{\faShieldAlt}{\faIcon{shield-alt}}
+\usepackage{hyperref}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{setspace}
+\usepackage{fancyhdr}
+\arrayrulecolor[HTML]{BFBFBF}
+\setlength{\arrayrulewidth}{0.5pt}
+\newcommand{\tablecellpad}{\rule[-3pt]{0pt}{\dimexpr\ht\strutbox+\dp\strutbox+6pt\relax}}
+\renewcommand{\toprule}{\hline}
+\renewcommand{\midrule}{\hline}
+\renewcommand{\bottomrule}{\hline}
+
+% --- Custom Color Palette ---
+\definecolor{mnblue}{RGB}{0, 56, 101}        % State of MN Theme Blue
+\definecolor{mitigation}{HTML}{78BE21}   % SeaGreen for Mitigation
+\definecolor{adaptation}{HTML}{008EAA}  % DodgerBlue for Adaptation
+\definecolor{equity}{HTML}{8D3F2B}        % Rust/Orange for Equity
+\definecolor{rowgray}{HTML}{F2F2F2}
+\definecolor{tableheadergray}{HTML}{D9D9D9}
+
+% --- Document Formatting ---
+% Clean, modern section headers
+\titleformat{\section}{\LARGE\bfseries\color{mnblue}}{}{0em}{}[\vspace{-0.5em}\rule{\textwidth}{1.5pt}]
+\titleformat{\subsection}{\Large\bfseries\color{mnblue}}{}{0em}{}
+\titleformat{\subsubsection}{\large\bfseries\color{mnblue}}{}{0em}{}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setstretch{1.13}
+\setlist[itemize]{leftmargin=0.25in}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyfoot[L]{{\footnotesize\color[HTML]{BFBFBF}Climate Economic Analysis Guide | Version 0}}
+\fancyfoot[R]{{\footnotesize\color[HTML]{BFBFBF}\thepage}}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+\fancypagestyle{plain}{%
+    \fancyhf{}
+    \fancyfoot[L]{{\footnotesize\color[HTML]{BFBFBF}Climate Economic Analysis Guide}}
+    \fancyfoot[R]{{\footnotesize\color[HTML]{BFBFBF}\thepage}}
+    \renewcommand{\headrulewidth}{0pt}
+    \renewcommand{\footrulewidth}{0pt}
+}
+
+% Hyperlink setup
+\hypersetup{
+    colorlinks=true,
+    linkcolor=mnblue,
+    urlcolor=mnblue,
+    pdftitle={Climate Economic Analysis Guide (CEAG) - Front Matter}
+}
+
+\begin{document}
+\raggedright
+
+% ==========================================
+% TITLE PAGE
+% ==========================================
+\begin{titlepage}
+    \vspace*{\fill}
+    \begin{center}
+    \begin{minipage}{0.86\textwidth}
+    \raggedright
+    \IfFileExists{horizontal-logo-01-01_tcm1049-260873.jpg}{%
+        \includegraphics[width=0.40\textwidth]{horizontal-logo-01-01_tcm1049-260873.jpg}\par
+    }{%
+        \includegraphics[width=0.40\textwidth]{../horizontal-logo-01-01_tcm1049-260873.jpg}\par
+    }
+    \vspace{12pt}
+    {\color{black}\rule{\textwidth}{0.8pt}\par}
+    \vspace{3pt}
+    {\fontsize{24}{29}\selectfont \bfseries \color{mnblue} Climate Economic Analysis Guide (CEAG)\par}
+    \vspace{5pt}
+    {\fontsize{14}{17}\selectfont \color{mnblue} Revised Edition\par}
+    \vspace{5pt}
+    {\fontsize{14}{17}\selectfont \color{mnblue} 03/10/2026\par}
+    \vspace{5pt}
+    {\color{black}\rule{\textwidth}{0.8pt}\par}
+    \end{minipage}
+    \end{center}
+    \vspace*{\fill}
+\end{titlepage}
+
+\newpage
+\input{front.tex}
+
+% ==========================================
+% CHAPTER 1: INTRODUCTION
+% ==========================================
+\newpage
+\section{1 Introduction: Why This Guide Exists}
+\input{1_intro}
+
+% ==========================================
+% CHAPTER 2: CLIMATE CHANGE IN MINNESOTA
+% ==========================================
+\newpage
+\section{2 Climate Change in Minnesota: Risks and Impacts}
+\input{2_risks}
+
+% ==========================================
+% CHAPTER 3: KEY CONCEPTS AND METRICS
+% ==========================================
+\newpage
+\section{3 Key Concepts and Metrics}
+\input{3_key_concepts}
+
+% ==========================================
+% CHAPTER 4: ANALYTICAL METHODS
+% ==========================================
+\newpage
+\section{4 Analytical Methods: A Practical Toolkit}
+\input{4_analytical_methods}
+
+% ==========================================
+% CHAPTER 5: APPLYING THE FRAMEWORK
+% ==========================================
+\newpage
+\section{5 Applying the Framework: Minnesota's Priority Sectors}
+\input{5_applying_the_framework}
+
+% ==========================================
+% CHAPTER 6: EQUITY IN CLIMATE ECONOMIC ANALYSIS
+% ==========================================
+\newpage
+\section{6 Equity in Climate Economic Analysis}
+\input{6_equity}
+
+% ==========================================
+% CHAPTER 7: POLICY DESIGN BASICS
+% ==========================================
+\newpage
+\section{7 Policy Design Basics}
+\input{7_policy}
+
+% ==========================================
+% APPENDICES
+% ==========================================
+\newpage
+\input{appendix}
+
+\clearpage
+
+\end{document}\documentclass[11pt, letterpaper]{article}
+
+% --- Essential Packages ---
+\usepackage{iftex}
+\ifPDFTeX
+    \usepackage[utf8]{inputenc}
+    \usepackage[T1]{fontenc}
+    \usepackage{helvet}
+    \renewcommand{\familydefault}{\sfdefault}
+\else
+    \usepackage{fontspec}
+    \IfFontExistsTF{Calibri}{%
+        \setmainfont{Calibri}
+        \setsansfont{Calibri}
+    }{%
+        \setmainfont{TeX Gyre Heros}
+        \setsansfont{TeX Gyre Heros}
+    }
+\fi
+\usepackage[margin=1in]{geometry}
+\usepackage{graphicx}
+\usepackage{pdfpages}
+\usepackage[table]{xcolor}
+\usepackage{tabularx}
+\renewcommand{\tabularxcolumn}[1]{m{#1}}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{hyperref}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{setspace}
+\usepackage{fancyhdr}
+\arrayrulecolor[HTML]{BFBFBF}
+\setlength{\arrayrulewidth}{0.5pt}
+\newcommand{\tablecellpad}{\rule[-3pt]{0pt}{\dimexpr\ht\strutbox+\dp\strutbox+6pt\relax}}
+\renewcommand{\toprule}{\hline}
+\renewcommand{\midrule}{\hline}
+\renewcommand{\bottomrule}{\hline}
+
+% --- Custom Color Palette ---
+\definecolor{mnblue}{RGB}{0, 56, 101}        % State of MN Theme Blue
+\definecolor{mitigation}{HTML}{78BE21}   % SeaGreen for Mitigation
+\definecolor{adaptation}{HTML}{008EAA}  % DodgerBlue for Adaptation
+\definecolor{equity}{HTML}{8D3F2B}        % Rust/Orange for Equity
+\definecolor{rowgray}{HTML}{F2F2F2}
+\definecolor{tableheadergray}{HTML}{D9D9D9}
+% --- Word-Conversion-Safe Icon Badges ---
+\newcommand{\iconbadge}[1]{\fbox{\scriptsize\textbf{#1}}}
+\newcommand{\faLeaf}{\iconbadge{M}}
+\newcommand{\faShieldAlt}{\iconbadge{A}}
+\newcommand{\faBalanceScale}{\iconbadge{E}}
+\newcommand{\faCogs}{\textcolor{mnblue}{\iconbadge{T}}}
+\newcommand{\faCheckSquare}{\fbox{\scriptsize$\checkmark$}}
+\newcommand{\faExclamationTriangle}{\iconbadge{!}}
+\newcommand{\faClipboardCheck}{\iconbadge{CHK}}
+\newcommand{\faInfoCircle}{\iconbadge{i}}
+
+% --- Document Formatting ---
+% Clean, modern section headers
+\titleformat{\section}{\LARGE\bfseries\color{mnblue}}{}{0em}{}[\vspace{-0.5em}\rule{\textwidth}{1.5pt}]
+\titleformat{\subsection}{\Large\bfseries\color{mnblue}}{}{0em}{}
+\titleformat{\subsubsection}{\large\bfseries\color{mnblue}}{}{0em}{}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setstretch{1.13}
+\setlist[itemize]{leftmargin=0.25in}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyfoot[L]{{\footnotesize\color[HTML]{BFBFBF}Climate Economic Analysis Guide | Version 0}}
+\fancyfoot[R]{{\footnotesize\color[HTML]{BFBFBF}\thepage}}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+\fancypagestyle{plain}{%
+    \fancyhf{}
+    \fancyfoot[L]{{\footnotesize\color[HTML]{BFBFBF}Climate Economic Analysis Guide}}
+    \fancyfoot[R]{{\footnotesize\color[HTML]{BFBFBF}\thepage}}
+    \renewcommand{\headrulewidth}{0pt}
+    \renewcommand{\footrulewidth}{0pt}
+}
+
+% Hyperlink setup
+\hypersetup{
+    colorlinks=true,
+    linkcolor=mnblue,
+    urlcolor=mnblue,
+    pdftitle={Climate Economic Analysis Guide (CEAG) - Front Matter}
+}
+
+\begin{document}
+\raggedright
+
+% ==========================================
+% TITLE PAGE
+% ==========================================
+\begin{titlepage}
+    \vspace*{\fill}
+    \begin{center}
+    \begin{minipage}{0.86\textwidth}
+    \raggedright
+    \IfFileExists{horizontal-logo-01-01_tcm1049-260873.jpg}{%
+        \includegraphics[width=0.40\textwidth]{horizontal-logo-01-01_tcm1049-260873.jpg}\par
+    }{%
+        \includegraphics[width=0.40\textwidth]{../horizontal-logo-01-01_tcm1049-260873.jpg}\par
+    }
+    \vspace{12pt}
+    {\color{black}\rule{\textwidth}{0.8pt}\par}
+    \vspace{3pt}
+    {\fontsize{24}{29}\selectfont \bfseries \color{mnblue} Climate Economic Analysis Guide (CEAG)\par}
+    \vspace{5pt}
+    {\fontsize{14}{17}\selectfont \color{mnblue} Revised Edition\par}
+    \vspace{5pt}
+    {\fontsize{14}{17}\selectfont \color{mnblue} 03/10/2026\par}
+    \vspace{5pt}
+    {\color{black}\rule{\textwidth}{0.8pt}\par}
+    \end{minipage}
+    \end{center}
+    \vspace*{\fill}
+\end{titlepage}
+
+\newpage
+\input{front.tex}
+
+% ==========================================
+% CHAPTER 1: INTRODUCTION
+% ==========================================
+\newpage
+\section{1 Introduction: Why This Guide Exists}
+\input{1_intro}
+
+% ==========================================
+% CHAPTER 2: CLIMATE CHANGE IN MINNESOTA
+% ==========================================
+\newpage
+\section{2 Climate Change in Minnesota: Risks and Impacts}
+\input{2_risks}
+
+% ==========================================
+% CHAPTER 3: KEY CONCEPTS AND METRICS
+% ==========================================
+\newpage
+\section{3 Key Concepts and Metrics}
+\input{3_key_concepts}
+
+% ==========================================
+% CHAPTER 4: ANALYTICAL METHODS
+% ==========================================
+\newpage
+\section{4 Analytical Methods: A Practical Toolkit}
+\input{4_analytical_methods}
+
+% ==========================================
+% CHAPTER 5: APPLYING THE FRAMEWORK
+% ==========================================
+\newpage
+\section{5 Applying the Framework: Minnesota's Priority Sectors}
+\input{5_applying_the_framework}
+
+% ==========================================
+% CHAPTER 6: EQUITY IN CLIMATE ECONOMIC ANALYSIS
+% ==========================================
+\newpage
+\section{6 Equity in Climate Economic Analysis}
+\input{6_equity}
+
+% ==========================================
+% CHAPTER 7: POLICY DESIGN BASICS
+% ==========================================
+\newpage
+\section{7 Policy Design Basics}
+\input{7_policy}
+
+% ==========================================
+% APPENDICES
+% ==========================================
+\newpage
+\input{appendix}
+
+\clearpage
+
+\end{document}\documentclass[11pt, letterpaper]{article}
+
+% --- Essential Packages ---
+\usepackage{iftex}
+\ifPDFTeX
+    \usepackage[utf8]{inputenc}
+    \usepackage[T1]{fontenc}
+    \usepackage{helvet}
+    \renewcommand{\familydefault}{\sfdefault}
+\else
+    \usepackage{fontspec}
+    \IfFontExistsTF{Calibri}{%
+        \setmainfont{Calibri}
+        \setsansfont{Calibri}
+    }{%
+        \setmainfont{TeX Gyre Heros}
+        \setsansfont{TeX Gyre Heros}
+    }
+\fi
+\usepackage[margin=1in]{geometry}
+\usepackage{graphicx}
+\usepackage{pdfpages}
+\usepackage[table]{xcolor}
+\usepackage{tabularx}
+\renewcommand{\tabularxcolumn}[1]{m{#1}}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{hyperref}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{setspace}
+\usepackage{fancyhdr}
+\arrayrulecolor[HTML]{BFBFBF}
+\setlength{\arrayrulewidth}{0.5pt}
+\newcommand{\tablecellpad}{\rule[-3pt]{0pt}{\dimexpr\ht\strutbox+\dp\strutbox+6pt\relax}}
+\renewcommand{\toprule}{\hline}
+\renewcommand{\midrule}{\hline}
+\renewcommand{\bottomrule}{\hline}
+
+% --- Custom Color Palette ---
+\definecolor{mnblue}{RGB}{0, 56, 101}        % State of MN Theme Blue
+\definecolor{mitigation}{HTML}{78BE21}   % SeaGreen for Mitigation
+\definecolor{adaptation}{HTML}{008EAA}  % DodgerBlue for Adaptation
+\definecolor{equity}{HTML}{8D3F2B}        % Rust/Orange for Equity
+\definecolor{rowgray}{HTML}{F2F2F2}
+\definecolor{tableheadergray}{HTML}{D9D9D9}
+% --- Word-Conversion-Safe Icon Badges ---
+\newcommand{\iconbadge}[1]{\fbox{\scriptsize\textbf{#1}}}
+\newcommand{\faLeaf}{\iconbadge{M}}
+\newcommand{\faShieldAlt}{\iconbadge{A}}
+\newcommand{\faBalanceScale}{\iconbadge{E}}
+\newcommand{\faCogs}{\textcolor{mnblue}{\iconbadge{T}}}
+\newcommand{\faCheckSquare}{\fbox{\scriptsize$\checkmark$}}
+\newcommand{\faExclamationTriangle}{\iconbadge{!}}
+\newcommand{\faClipboardCheck}{\iconbadge{CHK}}
+\newcommand{\faInfoCircle}{\iconbadge{i}}
+
+% --- Document Formatting ---
+% Clean, modern section headers
+\titleformat{\section}{\LARGE\bfseries\color{mnblue}}{}{0em}{}[\vspace{-0.5em}\rule{\textwidth}{1.5pt}]
+\titleformat{\subsection}{\Large\bfseries\color{mnblue}}{}{0em}{}
+\titleformat{\subsubsection}{\large\bfseries\color{mnblue}}{}{0em}{}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setstretch{1.13}
+\setlist[itemize]{leftmargin=0.25in}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyfoot[L]{{\footnotesize\color[HTML]{BFBFBF}Climate Economic Analysis Guide | Version 0}}
+\fancyfoot[R]{{\footnotesize\color[HTML]{BFBFBF}\thepage}}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+\fancypagestyle{plain}{%
+    \fancyhf{}
+    \fancyfoot[L]{{\footnotesize\color[HTML]{BFBFBF}Climate Economic Analysis Guide}}
+    \fancyfoot[R]{{\footnotesize\color[HTML]{BFBFBF}\thepage}}
+    \renewcommand{\headrulewidth}{0pt}
+    \renewcommand{\footrulewidth}{0pt}
+}
+
+% Hyperlink setup
+\hypersetup{
+    colorlinks=true,
+    linkcolor=mnblue,
+    urlcolor=mnblue,
+    pdftitle={Climate Economic Analysis Guide (CEAG) - Front Matter}
+}
+
+\begin{document}
+\raggedright
+
+% ==========================================
+% TITLE PAGE
+% ==========================================
+\begin{titlepage}
+    \vspace*{\fill}
+    \begin{center}
+    \begin{minipage}{0.86\textwidth}
+    \raggedright
+    \IfFileExists{horizontal-logo-01-01_tcm1049-260873.jpg}{%
+        \includegraphics[width=0.40\textwidth]{horizontal-logo-01-01_tcm1049-260873.jpg}\par
+    }{%
+        \includegraphics[width=0.40\textwidth]{../horizontal-logo-01-01_tcm1049-260873.jpg}\par
+    }
+    \vspace{12pt}
+    {\color{black}\rule{\textwidth}{0.8pt}\par}
+    \vspace{3pt}
+    {\fontsize{24}{29}\selectfont \bfseries \color{mnblue} Climate Economic Analysis Guide (CEAG)\par}
+    \vspace{5pt}
+    {\fontsize{14}{17}\selectfont \color{mnblue} Revised Edition\par}
+    \vspace{5pt}
+    {\fontsize{14}{17}\selectfont \color{mnblue} 03/10/2026\par}
+    \vspace{5pt}
+    {\color{black}\rule{\textwidth}{0.8pt}\par}
+    \end{minipage}
+    \end{center}
+    \vspace*{\fill}
+\end{titlepage}
+
+\newpage
+\input{front.tex}
+
+% ==========================================
+% CHAPTER 1: INTRODUCTION
+% ==========================================
+\newpage
+\section{1 Introduction: Why This Guide Exists}
+\input{1_intro}
+
+% ==========================================
+% CHAPTER 2: CLIMATE CHANGE IN MINNESOTA
+% ==========================================
+\newpage
+\section{2 Climate Change in Minnesota: Risks and Impacts}
+\input{2_risks}
+
+% ==========================================
+% CHAPTER 3: KEY CONCEPTS AND METRICS
+% ==========================================
+\newpage
+\section{3 Key Concepts and Metrics}
+\input{3_key_concepts}
+
+% ==========================================
+% CHAPTER 4: ANALYTICAL METHODS
+% ==========================================
+\newpage
+\section{4 Analytical Methods: A Practical Toolkit}
+\input{4_analytical_methods}
+
+% ==========================================
+% CHAPTER 5: APPLYING THE FRAMEWORK
+% ==========================================
+\newpage
+\section{5 Applying the Framework: Minnesota's Priority Sectors}
+\input{5_applying_the_framework}
+
+% ==========================================
+% CHAPTER 6: EQUITY IN CLIMATE ECONOMIC ANALYSIS
+% ==========================================
+\newpage
+\section{6 Equity in Climate Economic Analysis}
+\input{6_equity}
+
+% ==========================================
+% CHAPTER 7: POLICY DESIGN BASICS
+% ==========================================
+\newpage
+\section{7 Policy Design Basics}
+\input{7_policy}
+
+% ==========================================
+% APPENDICES
+% ==========================================
+\newpage
+\input{appendix}
+
+\clearpage
+
+\end{document}\documentclass[11pt, letterpaper]{article}
+
+% --- Essential Packages ---
+\usepackage{iftex}
+\ifPDFTeX
+    \usepackage[utf8]{inputenc}
+    \usepackage[T1]{fontenc}
+    \usepackage{helvet}
+    \renewcommand{\familydefault}{\sfdefault}
+\else
+    \usepackage{fontspec}
+    \IfFontExistsTF{Calibri}{%
+        \setmainfont{Calibri}
+        \setsansfont{Calibri}
+    }{%
+        \setmainfont{TeX Gyre Heros}
+        \setsansfont{TeX Gyre Heros}
+    }
+\fi
+\usepackage[margin=1in]{geometry}
+\usepackage{graphicx}
+\usepackage{pdfpages}
+\usepackage[table]{xcolor}
+\usepackage{tabularx}
+\renewcommand{\tabularxcolumn}[1]{m{#1}}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{fontawesome5} % For the visual navigator icons
+\providecommand{\faShieldAlt}{\faIcon{shield-alt}}
+\usepackage{hyperref}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{setspace}
+\usepackage{fancyhdr}
+\arrayrulecolor[HTML]{BFBFBF}
+\setlength{\arrayrulewidth}{0.5pt}
+\newcommand{\tablecellpad}{\rule[-3pt]{0pt}{\dimexpr\ht\strutbox+\dp\strutbox+6pt\relax}}
+\renewcommand{\toprule}{\hline}
+\renewcommand{\midrule}{\hline}
+\renewcommand{\bottomrule}{\hline}
+
+% --- Custom Color Palette ---
+\definecolor{mnblue}{RGB}{0, 56, 101}        % State of MN Theme Blue
+\definecolor{mitigation}{HTML}{78BE21}   % SeaGreen for Mitigation
+\definecolor{adaptation}{HTML}{008EAA}  % DodgerBlue for Adaptation
+\definecolor{equity}{HTML}{8D3F2B}        % Rust/Orange for Equity
+\definecolor{rowgray}{HTML}{F2F2F2}
+\definecolor{tableheadergray}{HTML}{D9D9D9}
+
+% --- Document Formatting ---
+% Clean, modern section headers
+\titleformat{\section}{\LARGE\bfseries\color{mnblue}}{}{0em}{}[\vspace{-0.5em}\rule{\textwidth}{1.5pt}]
+\titleformat{\subsection}{\Large\bfseries\color{mnblue}}{}{0em}{}
+\titleformat{\subsubsection}{\large\bfseries\color{mnblue}}{}{0em}{}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setstretch{1.13}
+\setlist[itemize]{leftmargin=0.25in}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyfoot[L]{{\footnotesize\color[HTML]{BFBFBF}Climate Economic Analysis Guide | Version 0}}
+\fancyfoot[R]{{\footnotesize\color[HTML]{BFBFBF}\thepage}}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+\fancypagestyle{plain}{%
+    \fancyhf{}
+    \fancyfoot[L]{{\footnotesize\color[HTML]{BFBFBF}Climate Economic Analysis Guide}}
+    \fancyfoot[R]{{\footnotesize\color[HTML]{BFBFBF}\thepage}}
+    \renewcommand{\headrulewidth}{0pt}
+    \renewcommand{\footrulewidth}{0pt}
+}
+
+% Hyperlink setup
+\hypersetup{
+    colorlinks=true,
+    linkcolor=mnblue,
+    urlcolor=mnblue,
+    pdftitle={Climate Economic Analysis Guide (CEAG) - Front Matter}
+}
+
+\begin{document}
+\raggedright
+
+% ==========================================
+% TITLE PAGE
+% ==========================================
+\begin{titlepage}
+    \vspace*{\fill}
+    \begin{center}
+    \begin{minipage}{0.86\textwidth}
+    \raggedright
+    \IfFileExists{horizontal-logo-01-01_tcm1049-260873.jpg}{%
+        \includegraphics[width=0.40\textwidth]{horizontal-logo-01-01_tcm1049-260873.jpg}\par
+    }{%
+        \includegraphics[width=0.40\textwidth]{../horizontal-logo-01-01_tcm1049-260873.jpg}\par
+    }
+    \vspace{12pt}
+    {\color{black}\rule{\textwidth}{0.8pt}\par}
+    \vspace{3pt}
+    {\fontsize{24}{29}\selectfont \bfseries \color{mnblue} Climate Economic Analysis Guide (CEAG)\par}
+    \vspace{5pt}
+    {\fontsize{14}{17}\selectfont \color{mnblue} Revised Edition\par}
+    \vspace{5pt}
+    {\fontsize{14}{17}\selectfont \color{mnblue} 03/10/2026\par}
+    \vspace{5pt}
+    {\color{black}\rule{\textwidth}{0.8pt}\par}
+    \end{minipage}
+    \end{center}
+    \vspace*{\fill}
+\end{titlepage}
+
+\newpage
+\input{front.tex}
+
+% ==========================================
+% CHAPTER 1: INTRODUCTION
+% ==========================================
+\newpage
+\section{1 Introduction: Why This Guide Exists}
+\input{1_intro}
+
+% ==========================================
+% CHAPTER 2: CLIMATE CHANGE IN MINNESOTA
+% ==========================================
+\newpage
+\section{2 Climate Change in Minnesota: Risks and Impacts}
+\input{2_risks}
+
+% ==========================================
+% CHAPTER 3: KEY CONCEPTS AND METRICS
+% ==========================================
+\newpage
+\section{3 Key Concepts and Metrics}
+\input{3_key_concepts}
+
+% ==========================================
+% CHAPTER 4: ANALYTICAL METHODS
+% ==========================================
+\newpage
+\section{4 Analytical Methods: A Practical Toolkit}
+\input{4_analytical_methods}
+
+% ==========================================
+% CHAPTER 5: APPLYING THE FRAMEWORK
+% ==========================================
+\newpage
+\section{5 Applying the Framework: Minnesota's Priority Sectors}
+\input{5_applying_the_framework}
+
+% ==========================================
+% CHAPTER 6: EQUITY IN CLIMATE ECONOMIC ANALYSIS
+% ==========================================
+\newpage
+\section{6 Equity in Climate Economic Analysis}
+\input{6_equity}
+
+% ==========================================
+% CHAPTER 7: POLICY DESIGN BASICS
+% ==========================================
+\newpage
+\section{7 Policy Design Basics}
+\input{7_policy}
+
+% ==========================================
+% APPENDICES
+% ==========================================
+\newpage
+\input{appendix}
+
+\clearpage
+
+\end{document}\documentclass[11pt, letterpaper]{article}
+
+% --- Essential Packages ---
+\usepackage{iftex}
+\ifPDFTeX
+    \usepackage[utf8]{inputenc}
+    \usepackage[T1]{fontenc}
+    \usepackage{helvet}
+    \renewcommand{\familydefault}{\sfdefault}
+\else
+    \usepackage{fontspec}
+    \IfFontExistsTF{Calibri}{%
+        \setmainfont{Calibri}
+        \setsansfont{Calibri}
+    }{%
+        \setmainfont{TeX Gyre Heros}
+        \setsansfont{TeX Gyre Heros}
+    }
+\fi
+\usepackage[margin=1in]{geometry}
+\usepackage{graphicx}
+\usepackage{pdfpages}
+\usepackage[table]{xcolor}
+\usepackage{tabularx}
+\renewcommand{\tabularxcolumn}[1]{m{#1}}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{fontawesome5} % For the visual navigator icons
+\providecommand{\faShieldAlt}{\faIcon{shield-alt}}
+\usepackage{hyperref}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{setspace}
+\usepackage{fancyhdr}
+\arrayrulecolor[HTML]{BFBFBF}
+\setlength{\arrayrulewidth}{0.5pt}
+\newcommand{\tablecellpad}{\rule[-3pt]{0pt}{\dimexpr\ht\strutbox+\dp\strutbox+6pt\relax}}
+\renewcommand{\toprule}{\hline}
+\renewcommand{\midrule}{\hline}
+\renewcommand{\bottomrule}{\hline}
+
+% --- Custom Color Palette ---
+\definecolor{mnblue}{RGB}{0, 56, 101}        % State of MN Theme Blue
+\definecolor{mitigation}{HTML}{78BE21}   % SeaGreen for Mitigation
+\definecolor{adaptation}{HTML}{008EAA}  % DodgerBlue for Adaptation
+\definecolor{equity}{HTML}{8D3F2B}        % Rust/Orange for Equity
+\definecolor{rowgray}{HTML}{F2F2F2}
+\definecolor{tableheadergray}{HTML}{D9D9D9}
+
+% --- Document Formatting ---
+% Clean, modern section headers
+\titleformat{\section}{\LARGE\bfseries\color{mnblue}}{}{0em}{}[\vspace{-0.5em}\rule{\textwidth}{1.5pt}]
+\titleformat{\subsection}{\Large\bfseries\color{mnblue}}{}{0em}{}
+\titleformat{\subsubsection}{\large\bfseries\color{mnblue}}{}{0em}{}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setstretch{1.13}
+\setlist[itemize]{leftmargin=0.25in}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyfoot[L]{{\footnotesize\color[HTML]{BFBFBF}Climate Economic Analysis Guide | Version 0}}
+\fancyfoot[R]{{\footnotesize\color[HTML]{BFBFBF}\thepage}}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+\fancypagestyle{plain}{%
+    \fancyhf{}
+    \fancyfoot[L]{{\footnotesize\color[HTML]{BFBFBF}Climate Economic Analysis Guide}}
+    \fancyfoot[R]{{\footnotesize\color[HTML]{BFBFBF}\thepage}}
+    \renewcommand{\headrulewidth}{0pt}
+    \renewcommand{\footrulewidth}{0pt}
+}
+
+% Hyperlink setup
+\hypersetup{
+    colorlinks=true,
+    linkcolor=mnblue,
+    urlcolor=mnblue,
+    pdftitle={Climate Economic Analysis Guide (CEAG) - Front Matter}
+}
+
+\begin{document}
+\raggedright
+
+% ==========================================
+% TITLE PAGE
+% ==========================================
+\begin{titlepage}
+    \vspace*{\fill}
+    \begin{center}
+    \begin{minipage}{0.86\textwidth}
+    \raggedright
+    \IfFileExists{horizontal-logo-01-01_tcm1049-260873.jpg}{%
+        \includegraphics[width=0.40\textwidth]{horizontal-logo-01-01_tcm1049-260873.jpg}\par
+    }{%
+        \includegraphics[width=0.40\textwidth]{../horizontal-logo-01-01_tcm1049-260873.jpg}\par
+    }
+    \vspace{12pt}
+    {\color{black}\rule{\textwidth}{0.8pt}\par}
+    \vspace{3pt}
+    {\fontsize{24}{29}\selectfont \bfseries \color{mnblue} Climate Economic Analysis Guide (CEAG)\par}
+    \vspace{5pt}
+    {\fontsize{14}{17}\selectfont \color{mnblue} Revised Edition\par}
+    \vspace{5pt}
+    {\fontsize{14}{17}\selectfont \color{mnblue} 03/10/2026\par}
+    \vspace{5pt}
+    {\color{black}\rule{\textwidth}{0.8pt}\par}
+    \end{minipage}
+    \end{center}
+    \vspace*{\fill}
+\end{titlepage}
+
+\newpage
+\input{front.tex}
+
+% ==========================================
+% CHAPTER 1: INTRODUCTION
+% ==========================================
+\newpage
+\section{1 Introduction: Why This Guide Exists}
+\input{1_intro}
+
+% ==========================================
+% CHAPTER 2: CLIMATE CHANGE IN MINNESOTA
+% ==========================================
+\newpage
+\section{2 Climate Change in Minnesota: Risks and Impacts}
+\input{2_risks}
+
+% ==========================================
+% CHAPTER 3: KEY CONCEPTS AND METRICS
+% ==========================================
+\newpage
+\section{3 Key Concepts and Metrics}
+\input{3_key_concepts}
+
+% ==========================================
+% CHAPTER 4: ANALYTICAL METHODS
+% ==========================================
+\newpage
+\section{4 Analytical Methods: A Practical Toolkit}
+\input{4_analytical_methods}
+
+% ==========================================
+% CHAPTER 5: APPLYING THE FRAMEWORK
+% ==========================================
+\newpage
+\section{5 Applying the Framework: Minnesota's Priority Sectors}
+\input{5_applying_the_framework}
+
+% ==========================================
+% CHAPTER 6: EQUITY IN CLIMATE ECONOMIC ANALYSIS
+% ==========================================
+\newpage
+\section{6 Equity in Climate Economic Analysis}
+\input{6_equity}
+
+% ==========================================
+% CHAPTER 7: POLICY DESIGN BASICS
+% ==========================================
+\newpage
+\section{7 Policy Design Basics}
+\input{7_policy}
+
+% ==========================================
+% APPENDICES
+% ==========================================
+\newpage
+\input{appendix}
+
+\clearpage
+
+\end{document}

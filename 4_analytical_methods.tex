@@ -1,0 +1,129 @@
+\subsection{4.1 Cost-Benefit Analysis (CBA)}
+
+\subsubsection{4.1.1 When to Use CBA}
+Cost-Benefit Analysis is the gold standard for comprehensive policy evaluation. 
+\begin{itemize}[leftmargin=2em]
+    \item \textbf{Best for:} Evaluating whether a policy's total societal benefits exceed its total societal costs. It is the ideal tool for large infrastructure investments and major state grant programs to answer the question: \textit{``Does this action create net economic value for Minnesota?''}
+    \item \textbf{Requires:} The ability to reasonably monetize (assign reliable dollar values to) both the costs and at least the major benefits. If the primary benefits cannot be monetized, a CEA (Section 4.2) is more appropriate.
+\end{itemize}
+
+\subsubsection{4.1.2 Steps in a CBA}
+To ensure consistency across state government, agencies must follow these six standardized steps:
+\begin{enumerate}[label=\textbf{Step \arabic*:}, leftmargin=4em]
+    \item \textbf{Define the policy and the baseline.} Establish the counterfactual or ``Business-as-Usual'' (BAU) scenario. What would happen if the state took no action? The impacts of the policy are strictly the \textit{difference} between the proposed action and the baseline.
+    \item \textbf{Identify all costs and benefits.} Catalog direct financial costs (capital and operational expenditures), private sector compliance costs, direct benefits (e.g., energy savings), and indirect co-benefits (e.g., health improvements and avoided climate damages).
+    \item \textbf{Monetize impacts.} Apply the official metrics from Chapter 3. Multiply tons of GHG reduced by the EPA SC-GHG. Value avoided mortality using the Value of a Statistical Life (VSL). Use tools like COBRA to monetize respiratory health benefits.
+    \item \textbf{Discount future values to present.} Apply the mandated \textbf{2.0\% central discount rate} to bring all future costs and benefits into today's dollars (Present Value or PV).
+    \item \textbf{Calculate Decision Metrics.} 
+        \begin{itemize}
+            \item \textbf{Net Present Value (NPV):} Total PV of Benefits minus Total PV of Costs. \textit{(If NPV > \$0, the project creates net societal value).}
+            \item \textbf{Benefit-Cost Ratio (BCR):} Total PV of Benefits divided by Total PV of Costs. \textit{(If BCR > 1.0, the project is an economically sound investment).}
+        \end{itemize}
+    \item \textbf{Conduct sensitivity analysis and document assumptions.} Test how volatile variables change the result (detailed in Section 4.4).
+\end{enumerate}
+
+\subsubsection{4.1.3 Worked Example: Minnesota Weatherization Program}
+\textit{Scenario: A proposed state policy will invest \$10 million today (Year 0) to weatherize low-income housing units across northern Minnesota. The benefits accrue over a 15-year horizon. (Figures are simplified for illustration.)}
+
+\vspace{0.5em}
+\renewcommand{\arraystretch}{1.4}
+\noindent\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}m{4cm}|>{\raggedright\arraybackslash}X|>{\raggedleft\arraybackslash}m{3.5cm}|}
+\toprule
+\rowcolor{tableheadergray}
+\textbf{Category} & \textbf{Description} & \textbf{Present Value (2.0\%)} \\
+\midrule
+\rowcolor{rowgray} \textbf{Costs} & Upfront State Capital \& Administration & \textbf{(\$10,000,000)} \\
+\textbf{Benefit 1} & Direct Household Energy Savings & \$6,000,000 \\
+\rowcolor{rowgray} \textbf{Benefit 2} & Avoided GHG Damages (using SC-GHG) & \$5,500,000 \\
+\textbf{Benefit 3} & Health Co-Benefits (reduced indoor/outdoor $PM_{2.5}$) & \$2,500,000 \\
+\midrule
+\rowcolor{mnblue!10} \textbf{Total Monetized Benefits} & \textbf{Sum of Benefits 1, 2, and 3} & \textbf{\$14,000,000} \\
+\midrule
+\textbf{Net Present Value (NPV)} & \$14,000,000 - \$10,000,000 & \textbf{+\$4,000,000} \\
+\rowcolor{rowgray} \textbf{Benefit-Cost Ratio (BCR)} & \$14,000,000 $\div$ \$10,000,000 & \textbf{1.4} \\
+\bottomrule
+\end{tabularx}
+\vspace{1em}
+
+\textit{Conclusion:} With an NPV of +\$4 million and a BCR of 1.4, the policy generates \$1.40 in societal value for every \$1.00 spent and is strongly justified. \textbf{Crucially, note that without accounting for the SC-GHG and health co-benefits, the direct energy savings alone (\$6M) would not have justified the upfront cost.}
+
+
+\subsection{4.2 Cost-Effectiveness Analysis (CEA)}
+
+\subsubsection{4.2.1 When to Use CEA}
+\begin{itemize}[leftmargin=2em]
+    \item \textbf{Best for:} Comparing multiple policy options that achieve the \textit{exact same goal} (e.g., a statutory mandate to reduce fleet emissions by 10,000 tons), particularly when full monetization of benefits is politically fraught, scientifically infeasible, or restricted by statute.
+    \item \textbf{Output:} A cost per unit of outcome (e.g., \$/ton of $CO_2$ reduced, or \$/acre of wetland restored).
+\end{itemize}
+
+\subsubsection{4.2.2 Steps in a CEA}
+\begin{enumerate}[label=\textbf{Step \arabic*:}, leftmargin=4em]
+    \item \textbf{Define the common outcome metric.} Ensure all options are measured by the exact same physical unit (e.g., metric tons of $CO_2$ equivalent abated).
+    \item \textbf{Estimate costs for each alternative.} Calculate the net present value (discounted at 2.0\%) of the total lifecycle costs for Policy A, Policy B, etc.
+    \item \textbf{Rank by cost-effectiveness ratio.} Divide the total cost by the total physical outcome. If Policy A costs \$50 per ton of carbon reduced, and Policy B costs \$120 per ton, Policy A is mathematically more cost-effective.
+    \item \textbf{Account for qualitative differences.} A CEA ratio only captures one dimension. If Policy B costs slightly more per ton but delivers vastly superior localized health benefits to an environmental justice community, policymakers may rationally choose Policy B. Analysts must document these qualitative trade-offs alongside the raw ratio.
+\end{enumerate}
+
+
+\subsection{4.3 Regulatory Impact Analysis (RIA)}
+
+\subsubsection{4.3.1 When to Use RIA}
+\begin{itemize}[leftmargin=2em]
+    \item \textbf{Required for:} Proposed state agency regulations and rulemakings that carry significant economic impacts on the private sector or local governments.
+    \item \textbf{Aligns with:} Federal OMB Circular A-4 best practices and Minnesota's specific statutory processes for administrative rulemaking (e.g., the Statement of Need and Reasonableness, or SONAR).
+\end{itemize}
+
+\subsubsection{4.3.2 Key Components of an RIA}
+An RIA is essentially a formalized, rigorously documented CBA expanded to include strict legal and distributional justifications. It must contain:
+\begin{itemize}[leftmargin=2em]
+    \item \textbf{Statement of Need:} What specific market failure (e.g., negative climate externality) or statutory risk does the rule address?
+    \item \textbf{Analysis of Alternatives:} Agencies must evaluate at least two viable regulatory alternatives in addition to the ``no-action'' baseline (e.g., a stringent standard versus a moderate, flexible standard).
+    \item \textbf{Assessment of Costs and Benefits:} A formal CBA calculating the monetized impacts of each alternative.
+    \item \textbf{Distributional Impacts:} Explicit consideration of how the rule affects small businesses, Tribal nations, local municipal budgets, and environmental justice communities (detailed in Chapter 6).
+\end{itemize}
+
+
+\subsection{4.4 Handling Uncertainty}
+
+\subsubsection{4.4.1 Why Uncertainty Matters}
+Climate analysis inherently involves forecasting long time horizons, complex ecological systems, and imperfect economic data. \textbf{Acknowledging uncertainty strengthens the credibility of an analysis; it does not weaken it.} Pretending we know exactly what natural gas prices will be in 2050 is mathematically indefensible. 
+
+Instead of chasing perfect optimization, agencies should embrace the concept of \textit{``satisficing''}—finding robust policy solutions that perform reasonably well and remain net-beneficial across a wide range of plausible future scenarios.
+
+\subsubsection{4.4.2 Tools for Managing Uncertainty}
+Analysts should utilize the following tools, scaling the complexity to the size of the project:
+\begin{itemize}[leftmargin=2em]
+    \item \textbf{Sensitivity Analysis (Required):} Vary key parameters one at a time. What happens to the NPV if the discount rate is 1.5\% or 2.5\% instead of 2.0\%? What if the SC-GHG is 20\% lower, or the time horizon is shortened? Report how the final recommendation changes.
+    \item \textbf{Scenario Analysis:} Test the project under different holistic climate and economic futures. For example, evaluate the policy against reference global pathways like the Shared Socioeconomic Pathways (SSPs).
+    \item \textbf{Break-Even Analysis:} Work the math backward. Ask: \textit{At what parameter value does this policy stop being net-beneficial?} (e.g., ``This transit project breaks even as long as it reduces at least 4,500 tons of $CO_2$'').
+    \item \textbf{Monte Carlo Simulation:} For advanced, high-stakes infrastructure analyses, use specialized software to run thousands of iterations using probability distributions, generating a statistical range of likely outcomes rather than a single point estimate.
+\end{itemize}
+
+
+\subsection{4.5 The Transparency Checklist}
+
+The credibility of state economic analysis relies on transparency. Every economic evaluation of a climate policy, infrastructure project, or rulemaking must complete the following transparency checklist. 
+
+\textit{Note: A reproducible, one-page template of this checklist is provided in \textbf{Appendix E} for analysts to print and attach to their final legislative or agency reports.}
+
+\vspace{1em}
+\renewcommand{\arraystretch}{1.5}
+\noindent\begin{tabularx}{\textwidth}{|c|>{\raggedright\arraybackslash}X|}
+\toprule
+\rowcolor{tableheadergray}
+\textbf{Check} & \textbf{Transparency Requirement} \\
+\midrule
+\textcolor{mnblue}{\faCheckSquare} & \textbf{1. State all key assumptions:} Explicitly list the discount rate used (must include 2.0\%), the specific vintage of the SC-GHG values, the time horizon, and a clear definition of the baseline scenario. \\
+
+\rowcolor{rowgray} \textcolor{mnblue}{\faCheckSquare} & \textbf{2. Justify the chosen analytical method:} Briefly explain why a CBA, CEA, or RIA was selected for this specific evaluation. \\
+
+\textcolor{mnblue}{\faCheckSquare} & \textbf{3. Report results as ranges, not single point estimates:} Present final metrics (like NPV or Cost-per-Ton) as a range based on sensitivity analysis to avoid false precision. \\
+
+\rowcolor{rowgray} \textcolor{mnblue}{\faCheckSquare} & \textbf{4. List non-monetized impacts:} Provide a clear narrative list of impacts that could not be quantified or monetized (e.g., cultural heritage preservation, specific biodiversity impacts) so decision-makers do not assume their value is zero. \\
+
+\textcolor{mnblue}{\faCheckSquare} & \textbf{5. Describe the sensitivity analysis:} Detail which specific variables were altered during stress-testing and how those changes impacted the final decision metrics. \\
+
+\rowcolor{rowgray} \textcolor{mnblue}{\faCheckSquare} & \textbf{6. Identify affected populations and distributional considerations:} Explicitly state who bears the costs and who receives the benefits, utilizing the equity tools detailed in Chapter 6. \\
+\bottomrule
+\end{tabularx}
+\vspace{1em}

@@ -1,0 +1,82 @@
+
+\pagenumbering{roman}
+
+% ==========================================
+% F.1 HOW TO USE THIS GUIDE
+% ==========================================
+\section*{F.1 How to Use This Guide}
+\addcontentsline{toc}{section}{F.1 How to Use This Guide}
+
+\subsection*{Relationship to the Climate Action Framework (CAF)}
+The Minnesota Climate Action Framework (CAF) sets the strategic policy direction for the state, centered on three core visions: Carbon Neutrality by 2050, Resilience, and Equity. This \textbf{Climate Economic Analysis Guide (CEAG)} provides the standardized mathematical and economic toolkit required to evaluate \textit{how} we achieve those targets. While the CAF defines our destination, the CEAG ensures that state agencies evaluate the costs, benefits, and distributional impacts of our climate policies consistently and rigorously.
+
+\vspace{0.5em}
+
+\subsection*{The 30-Second Visual Navigator}
+This guide is designed to be a practical reference for busy analysts. You do not need to read it cover-to-cover. Use the quick-reference table below to find exactly the tools, metrics, or frameworks you need in under 30 seconds. 
+
+To help you navigate, the three core analysis types are color-coded and marked with icons throughout the text:
+\begin{itemize}[label={}, leftmargin=1em]
+    \item \textcolor{mitigation}{\faLeaf} \textbf{\textcolor{mitigation}{Mitigation:}} Reducing greenhouse gas emissions and enhancing carbon sinks.
+    \item \textcolor{adaptation}{\faShieldAlt} \textbf{\textcolor{adaptation}{Adaptation:}} Building resilience against unavoidable physical climate risks.
+    \item \textcolor{equity}{\faBalanceScale} \textbf{\textcolor{equity}{Equity:}} Ensuring fair distribution of costs, benefits, and decision-making power.
+\end{itemize}
+
+\vspace{1em}
+
+\renewcommand{\arraystretch}{1.0}
+\noindent\begin{tabularx}{\textwidth}{|>{\tablecellpad\raggedright\arraybackslash}X|>{\tablecellpad\raggedright\arraybackslash}m{2.0cm}|>{\tablecellpad\raggedright\arraybackslash}m{3.5cm}|}
+\toprule
+\rowcolor{tableheadergray}
+\centering\arraybackslash\textbf{If you need to...} & \centering\arraybackslash\textbf{Go To} & \centering\arraybackslash\textbf{Analysis Focus} \\
+\midrule
+Understand the foundational economic rationale for this guide & \textbf{Chapter 1} & \textcolor{mitigation}{\faLeaf} \textcolor{adaptation}{\faShieldAlt} \textcolor{equity}{\faBalanceScale} All \\
+\rowcolor{rowgray} Review the baseline climate risks and physical impacts specific to Minnesota & \textbf{Chapter 2} & \textcolor{adaptation}{\faShieldAlt} Adaptation \\
+Look up official state values (e.g., EPA SC-GHG, 2\% discount rate, VSL, ecosystem co-benefits) & \textbf{Chapter 3} & \textcolor{mitigation}{\faLeaf} \textcolor{adaptation}{\faShieldAlt} Core Econ \\
+\rowcolor{rowgray} Conduct a step-by-step Cost-Benefit Analysis (CBA), Cost-Effectiveness Analysis (CEA), or RIA & \textbf{Chapter 4} & \textcolor{mitigation}{\faLeaf} \textcolor{adaptation}{\faShieldAlt} Core Econ \\
+See real-world applied examples of analyses for Minnesota's priority sectors (Transit, Buildings, etc.) & \textbf{Chapter 5} & \textcolor{mitigation}{\faLeaf} \textcolor{adaptation}{\faShieldAlt} \textcolor{equity}{\faBalanceScale} Applied \\
+\rowcolor{rowgray} Screen for vulnerable communities, assess regressive impacts, and incorporate distributional equity & \textbf{Chapter 6} & \textcolor{equity}{\faBalanceScale} Equity \\
+Compare the design of different policy tools (e.g., carbon pricing vs. subsidies vs. mandates) & \textbf{Chapter 7} & \textcolor{mitigation}{\faLeaf} \textcolor{adaptation}{\faShieldAlt} Policy \\
+\rowcolor{rowgray} Look up mathematical formulas, detailed derivations, data sources, or the Transparency Checklist & \textbf{Appendices} & \faCogs\ Technical \\
+\bottomrule
+\end{tabularx}
+
+\newpage
+
+% ==========================================
+% F.2 EXECUTIVE SUMMARY
+% ==========================================
+\section*{F.2 Executive Summary}
+\addcontentsline{toc}{section}{F.2 Executive Summary}
+
+\subsection*{What the CEAG Is and Why It Exists}
+
+State agencies routinely evaluate regulations, grant programs, and infrastructure investments. Historically, different agencies have used inconsistent methods, terminology, and baseline assumptions when accounting for the economic realities of climate change. This inconsistency makes it difficult for policymakers to reliably compare a transit project at the Department of Transportation with a weatherization program at the Department of Commerce. 
+
+The \textbf{Climate Economic Analysis Guide (CEAG)} solves this problem. It establishes a shared, plain-language framework that standardizes climate economic analysis across Minnesota government. By establishing shared baselines, state agencies can efficiently and transparently allocate limited resources to policies that deliver the greatest environmental, economic, and social returns.
+
+\subsection*{Who Should Use This Guide}
+\begin{itemize}[leftmargin=2em]
+    \item \textbf{Primary Audience:} State agency staff and analysts (both economists seeking climate context, and climate/policy staff seeking economic tools).
+    \item \textbf{Secondary Audience:} Local governments, Tribal nations, non-governmental organizations (NGOs), and academic partners looking to align their analyses with official state methodology.
+\end{itemize}
+
+\subsection*{Summary of Recommended Standards}
+To ensure "apples-to-apples" comparisons across state government and to align with modern environmental economics, this guide requires agencies to adopt the following updated parameters:
+\begin{itemize}[leftmargin=2em]
+    \item \textbf{Standardized Discount Rate:} Agencies should apply a central \textbf{2.0\% social discount rate} for regulatory analyses, directly aligning with the 2023 revisions to federal Office of Management and Budget (OMB) Circular A-4. 
+    \item \textbf{Valuing Emissions:} Agencies must monetize greenhouse gas reductions using the \textbf{EPA's 2023 Social Cost of Greenhouse Gases (SC-GHG)}, utilizing the values that match the specific year emissions are reduced or generated.
+    \item \textbf{OMB Circular A-4 Alignment:} Frameworks and methodologies for regulatory review must be harmonized with the most recent federal guidelines to ensure maximum analytical rigor.
+\end{itemize}
+
+\subsection*{Overview of the Chapters}
+\begin{itemize}[leftmargin=2em]
+    \item \textbf{Chapter 1: Introduction.} Explains the foundational economic rationale for climate policy—treating greenhouse gas emissions as an economic externality—and details how this guide supports the Minnesota Climate Action Framework.
+    \item \textbf{Chapter 2: Climate Change in Minnesota.} Summarizes the state's physical trajectory (hotter and wetter) and maps out the primary economic risks across all six CAF sectors.
+    \item \textbf{Chapter 3: Key Concepts and Metrics.} The foundational "toolbox." Provides the required values and parameters for the Social Cost of Greenhouse Gases, discount rates, the Value of a Statistical Life (VSL), and ecosystem services.
+    \item \textbf{Chapter 4: Analytical Methods.} A practical toolkit outlining exactly how to execute a Cost-Benefit Analysis (CBA), Cost-Effectiveness Analysis (CEA), and Regulatory Impact Analysis (RIA), culminating in a required Transparency Checklist.
+    \item \textbf{Chapter 5: Applying the Framework.} Bridges theory and practice by providing consistent templates and illustrative examples for applying these economic tools to Minnesota's specific priority sectors.
+    \item \textbf{Chapter 6: Equity in Climate Economic Analysis.} Elevates equity from a qualitative afterthought to a core mathematical component. Provides workflows for distributional analysis, identifying regressive impacts, and integrating procedural justice.
+    \item \textbf{Chapter 7: Policy Design Basics.} A menu of policy options—ranging from market-based instruments to nature-based solutions—helping analysts match the right economic tool to the specific policy problem.
+\end{itemize}
+
